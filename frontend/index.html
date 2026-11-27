@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCare | Find care. Feel cared for.</title>
+
+<style>
+:root {
+    --primary: #087f8c;
+    --dark: #15384a;
+    --background: #f3f7fa;
+    --text: #203746;
+    --muted: #687b89;
+    --border: #e0e8ed;
+    --red: #d94141;
+    --green: #16835f;
+    --shadow: 0 8px 28px rgba(25, 55, 75, .07);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input, select, textarea { font: inherit; }
+button {
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 15px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .2s;
+}
+button:hover { transform: translateY(-1px); opacity: .92; }
+
+.primary { background: var(--primary); color: white; }
+.danger { background: var(--red); color: white; }
+.light { background: #e7f4f5; color: var(--primary); }
+.outline { background: white; border: 1px solid var(--border); color: var(--text); }
+.small-btn { padding: 8px 11px; font-size: 13px; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; line-height: 1.6; }
+
+.container { max-width: 1150px; margin: auto; padding: 0 22px; }
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.nav {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+    color: var(--dark);
+}
+
+.brand span { color: var(--primary); }
+
+.nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.hero { padding: 35px 0 20px; }
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr .6fr;
+    gap: 18px;
+}
+
+.panel, .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.panel { padding: 27px; }
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(30px, 4vw, 43px);
+    letter-spacing: -1.5px;
+    line-height: 1.13;
+    margin: 12px 0;
+}
+
+h2 { font-size: 24px; margin: 0 0 10px; }
+h3 { font-size: 18px; margin: 0 0 8px; }
+
+p { line-height: 1.65; }
+
+.emergency-panel {
+    background: linear-gradient(145deg, #15384a, #087f8c);
+    color: white;
+    padding: 25px;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.emergency-panel p { color: #dbecef; }
+
+.fields {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field.full { grid-column: 1 / -1; }
+
+label {
+    font-size: 12px;
+    font-weight: 750;
+    color: #5c7180;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8e3e9;
+    border-radius: 10px;
+    background: white;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #087f8c18;
+}
+
+.section { padding: 15px 0 40px; }
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.hospital-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.hospital { padding: 20px; }
+
+.hospital-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.hospital-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hospital-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: #e7f5f5;
+    border-radius: 13px;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.status {
+    border-radius: 30px;
+    padding: 6px 9px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.good { background: #e3f6ed; color: #14754f; }
+.medium { background: #fff1d9; color: #925600; }
+.low { background: #ffe8e8; color: #a72c36; }
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.metric {
+    padding: 12px 9px;
+    background: #f4f8fa;
+    border-radius: 11px;
+}
+
+.metric strong { display: block; font-size: 21px; }
+.metric span { font-size: 11px; color: var(--muted); }
+
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.page { padding: 35px 0 55px; }
+
+.page-heading { margin-bottom: 22px; }
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.card { padding: 23px; }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.checkrow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+}
+
+.checkrow input { width: auto; }
+
+.notice {
+    margin-top: 16px;
+    padding: 13px;
+    border-radius: 11px;
+    background: #fff6e5;
+    color: #805300;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.login-wrap {
+    min-height: 78vh;
+    display: grid;
+    place-items: center;
+    padding: 30px 15px;
+}
+
+.login-card {
+    width: min(100%, 455px);
+    padding: 30px;
+}
+
+.login-card .field { margin: 15px 0; }
+
+.login-card h1 { font-size: 34px; }
+
+.demo {
+    background: #f3f8fa;
+    padding: 13px;
+    border-radius: 10px;
+    margin-top: 16px;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 550px;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #f4f8fa;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px 10px;
+    font-size: 12px;
+}
+
+#toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 20;
+    background: #15384a;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    max-width: calc(100vw - 40px);
+}
+
+.empty {
+    background: white;
+    padding: 25px;
+    border: 1px dashed #cad8e0;
+    border-radius: 13px;
+    text-align: center;
+    color: var(--muted);
+}
+
+@media(max-width: 800px) {
+    .hero-grid, .dashboard-grid, .hospital-grid { grid-template-columns: 1fr; }
+    .fields { grid-template-columns: 1fr 1fr; }
+    .section-head { align-items: flex-start; }
+}
+
+@media(max-width: 520px) {
+    .container { padding: 0 13px; }
+    .nav { padding: 12px 0; align-items: flex-start; }
+    .brand { font-size: 19px; }
+    .nav-actions button { padding: 8px; font-size: 11px; }
+    .fields, .form-grid { grid-template-columns: 1fr; }
+    .field.full { grid-column: auto; }
+    .panel, .card, .login-card { padding: 19px; }
+    .hospital-top { flex-direction: column; }
+}
+</style>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+/* SmartCare additions */
+.map-shell{display:grid;grid-template-columns:1.35fr .9fr;gap:15px;margin-top:16px}
+.map-frame{height:410px;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.map-frame #patientMap,.map-frame #emergencyMap{height:100%;width:100%}
+.map-results{max-height:410px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.mini-hospital{border:1px solid var(--border);border-radius:12px;padding:13px;background:#fff}
+.mini-hospital h3{margin:0 0 6px}
+.tag{display:inline-block;background:#e7f5f5;color:#087f8c;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:750;margin:3px}
+.modal-backdrop{position:fixed;inset:0;background:#102a3acc;z-index:50;display:grid;place-items:center;padding:15px}
+.modal-card{background:white;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:17px;padding:24px;box-shadow:var(--shadow)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.modal-head h2{margin:0}
+.form-msg{font-size:13px;color:#b02e36;margin:8px 0}
+.doctor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.doctor-card{padding:17px;border:1px solid var(--border);border-radius:14px;background:white}
+.doctor-card h3{margin:8px 0}
+.section-sub{margin:5px 0 15px;color:var(--muted);font-size:13px}
+.top-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.top-tabs button{background:#e7f4f5;color:#087f8c}
+.top-tabs button.active{background:#15384a;color:white}
+.admin-extra{margin-top:18px}
+.quote-line{font-size:16px;color:#087f8c;font-weight:700;border-left:3px solid #19a89a;padding-left:13px;margin:18px 0}
+.success-note{background:#e8f7ef;color:#176a4c;padding:11px;border-radius:10px;font-size:13px;margin:10px 0}
+.hospital-review-preview{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f2f8f8;border-left:3px solid var(--primary)}
+.hospital-review-preview>strong{font-size:12px;color:var(--dark)}
+.hospital-review-preview p{margin:6px 0 0;line-height:1.5}
+@media(max-width:800px){.map-shell{grid-template-columns:1fr}.map-frame{height:330px}.doctor-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.doctor-grid{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+        <div class="brand">✚ Smart<span>Care</span></div>
+        <div class="nav-actions">
+            <button class="danger small-btn" onclick="openEmergency()">🚨 Emergency</button>
+            <button id="loginNav" class="outline small-btn" onclick="showLogin()">Staff / Admin Login</button>
+            <button id="logoutNav" class="outline small-btn hidden" onclick="logout()">Log out</button>
+        </div>
+    </div>
+</header>
+
+<!-- SMARTCARE PATIENT / ADMIN LOGIN -->
+<main id="loginPage" class="login-wrap">
+  <section class="card login-card">
+    <div class="eyebrow">SMARTCARE · HEALTHCARE CONNECTED</div>
+    <h1 id="authHeading">Care is more than treatment. It is hope, time and compassion.</h1>
+    <p class="muted" id="authIntro">Sign in to discover doctors, hospitals and OPD services.</p>
+    <div class="quote-line">“Every life matters. Every moment counts. Care begins with a single step.”</div>
+
+    <div class="field">
+        <label for="role">ACCOUNT TYPE</label>
+        <select id="role">
+            <option value="patient">Patient</option>
+            <option value="admin">Administrator</option>
+            <option value="staff">Hospital staff</option>
+        </select>
+    </div>
+
+    <div id="registerFields" class="hidden">
+        <div class="field"><label for="regName">FULL NAME</label><input id="regName" placeholder="Enter your full name"></div>
+        <div class="field"><label for="regPhone">MOBILE NUMBER</label><input id="regPhone" type="tel" placeholder="10-digit mobile number"></div>
+    </div>
+
+    <div class="field">
+        <label for="username">EMAIL ADDRESS</label>
+        <input id="username" type="email" placeholder="name@example.com" autocomplete="username">
+    </div>
+
+    <div class="field">
+        <label for="password">PASSWORD</label>
+        <input id="password" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+    </div>
+
+    <p id="loginError" class="form-msg"></p>
+    <button id="authSubmit" class="primary" style="width:100%" onclick="login()">Sign in →</button>
+    <button id="switchAuth" class="light" style="width:100%;margin-top:9px" onclick="toggleRegister()">Create patient account</button>
+    <button class="danger" style="width:100%;margin-top:9px" onclick="openEmergency()">🚨 Emergency help — no login needed</button>
+
+  </section>
+</main>
+
+<!-- PATIENT DASHBOARD -->
+<main id="patientPage" class="hidden">
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="panel">
+                <div class="eyebrow">YOUR HEALTH, YOUR CHOICE</div>
+                <h1>Find the right hospital, nearby.</h1>
+                <p class="muted">Search by name or specialty and compare reported hospital capacity before contacting the provider.</p>
+
+                <div class="fields">
+                    <div class="field">
+                        <label for="searchText">HOSPITAL OR AREA</label>
+                        <input id="searchText" placeholder="Search hospitals..." oninput="renderHospitals()">
+                    </div>
+
+                    <div class="field">
+                        <label for="specialtyFilter">SPECIALTY</label>
+                        <select id="specialtyFilter" onchange="renderHospitals()">
+                            <option value="">All specialties</option>
+                            <option>General</option>
+                            <option>Cardiology</option>
+                            <option>Orthopaedics</option>
+                            <option>Paediatrics</option>
+                            <option>Emergency</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="careType">CARE TYPE</label>
+                        <select id="careType" onchange="renderHospitals()">
+                            <option value="all">All care</option>
+                            <option value="opd">OPD / Routine</option>
+                            <option value="emergency">Emergency</option>
+                        </select>
+                    </div>
+
+                    <button class="primary" onclick="getLocation()">⌖ Use my location</button>
+                </div>
+
+                <p id="locationStatus" class="muted small">Location is optional. Enable it to rank hospitals by distance.</p>
+            </div>
+
+            <aside class="emergency-panel">
+                <div>
+                    <div class="eyebrow" style="color:#a6eeee">QUICK ACCESS</div>
+                    <h2 style="margin-top:15px">Need help urgently?</h2>
+                    <p>Find listed emergency hospitals without signing in. In India, call 112 for emergency assistance.</p>
+                </div>
+                <button class="danger" onclick="openEmergency()">Open emergency finder →</button>
+            </aside>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">HOSPITAL DIRECTORY</div>
+                    <h2>Hospitals to consider</h2>
+                    <p class="muted small">Availability shown is reported sample data.</p>
+                </div>
+                <span id="resultCount" class="small muted"></span>
+            </div>
+            <div id="hospitalList" class="hospital-grid"></div>
+        </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+            <div>
+                <div class="eyebrow">LIVE LOCATION MAP</div>
+                <h2>Hospitals on the map</h2>
+                <p class="muted small">Allow location access to see your position and nearby hospitals.</p>
+            </div>
+            <button class="primary" onclick="getLocation()">⌖ Detect my location</button>
+        </div>
+        <div class="map-shell">
+            <div class="map-frame"><div id="patientMap"></div></div>
+            <div id="patientMapResults" class="map-results"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+            <div>
+                <div class="eyebrow">OPD & SPECIALISTS</div>
+                <h2>Find a doctor</h2>
+                <p class="muted small">Choose a doctor and request an OPD appointment.</p>
+            </div>
+        </div>
+
+        <div class="fields" style="grid-template-columns:1fr 1fr">
+          <div class="field">
+              <label>SEARCH DOCTOR / SPECIALITY</label>
+              <input id="doctorSearch" placeholder="Cardiology, Dr. Ananya..." oninput="renderDoctors()">
+          </div>
+          <div class="field">
+              <label>FILTER BY HOSPITAL</label>
+              <select id="doctorHospitalFilter" onchange="renderDoctors()">
+                  <option value="">All hospitals</option>
+              </select>
+          </div>
+        </div>
+
+        <div id="doctorList" class="doctor-grid"></div>
+        <div class="card admin-extra">
+            <h3>My appointment requests</h3>
+            <div id="patientAppointments"></div>
+            <div class="card" style="margin-top:18px">
+                <h3>Rate a hospital</h3>
+                <form id="patientReviewForm" onsubmit="submitHospitalReview(event)">
+                    <div class="form-grid">
+                        <div class="field"><label>HOSPITAL</label><select id="reviewHospitalSelect" required></select></div>
+                        <div class="field"><label>RATING</label><select id="reviewRating" required><option value="5">5 - Excellent</option><option value="4">4 - Very good</option><option value="3">3 - Good</option><option value="2">2 - Average</option><option value="1">1 - Poor</option></select></div>
+                        <div class="field full"><label>YOUR REVIEW</label><textarea id="reviewComment" rows="3" maxlength="1000" placeholder="Share your experience"></textarea></div>
+                        <div class="field full"><button class="primary" type="submit">Submit review</button></div>
+                    </div>
+                </form>
+                <div id="patientReviewList"></div>
+            </div>
+        </div>
+      </div>
+    </section>
+</main>
+
+<!-- EMERGENCY PAGE: NO LOGIN REQUIRED -->
+<main id="emergencyPage" class="hidden">
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="panel">
+                <div class="eyebrow">EMERGENCY CARE</div>
+                <h1>Find help when every moment matters.</h1>
+                <p class="muted">Enable your location to rank nearby hospitals with emergency facilities.</p>
+                <button class="primary" onclick="getLocation()">⌖ Detect my location</button>
+                <p id="emergencyLocationStatus" class="muted small">Showing sample hospital records. Enable location for distance-based ranking.</p>
+            </div>
+
+            <aside class="emergency-panel">
+                <h2>Safety first.</h2>
+                <p>Do not rely on this prototype to confirm live bed or doctor availability. For a serious emergency, call emergency services immediately.</p>
+                <a href="tel:112"><button class="danger">Call emergency services · 112</button></a>
+            </aside>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">EMERGENCY OPTIONS</div>
+                    <h2>Listed emergency hospitals</h2>
+                </div>
+                <span id="emergencyCount" class="small muted"></span>
+            </div>
+            <div id="emergencyHospitalList" class="hospital-grid"></div>
+            <div class="notice">The included hospitals are fictional demo entries. Their availability is not verified in real time.</div>
+        </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+            <div><div class="eyebrow">NEARBY CARE MAP</div><h2>Emergency hospitals near you</h2></div>
+            <button class="primary" onclick="getLocation()">⌖ Detect my location</button>
+        </div>
+        <div class="map-shell">
+            <div class="map-frame"><div id="emergencyMap"></div></div>
+            <div id="emergencyMapResults" class="map-results"></div>
+        </div>
+      </div>
+    </section>
+</main>
+
+<!-- HOSPITAL STAFF DASHBOARD -->
+<main id="staffPage" class="hidden">
+    <section class="page">
+        <div class="container">
+            <div class="page-heading">
+                <div class="eyebrow">HOSPITAL PORTAL</div>
+                <h1>Staff dashboard</h1>
+                <p class="muted">Your account is linked to one hospital. You can update only that hospital.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <section class="card">
+                    <h2>Hospital details</h2>
+                    <p class="muted small">Your assigned hospital is fixed by the administrator. You cannot switch to another hospital.</p>
+
+                    <form id="staffForm" onsubmit="saveStaff(event)">
+                        <div class="form-grid">
+                            <div class="field full">
+                                <label for="staffHospital">ASSIGNED HOSPITAL</label>
+                                <select id="staffHospital" disabled></select>
+                            </div>
+                            <div class="field full">
+                                <label for="staffPhone">HOSPITAL PHONE NUMBER</label>
+                                <input id="staffPhone" type="tel" placeholder="+91 98765 43210" required>
+                            </div>
+                            <div class="field">
+                                <label for="staffDoctors">DOCTORS AVAILABLE</label>
+                                <input id="staffDoctors" type="number" min="0" required>
+                            </div>
+                            <div class="field">
+                                <label for="staffBeds">GENERAL BEDS</label>
+                                <input id="staffBeds" type="number" min="0" required>
+                            </div>
+                            <div class="field">
+                                <label for="staffIcu">ICU BEDS</label>
+                                <input id="staffIcu" type="number" min="0" required>
+                            </div>
+                            <div class="field">
+                                <label for="staffOpd">OPD SLOTS</label>
+                                <input id="staffOpd" type="number" min="0" required>
+                            </div>
+                            <div class="field full">
+                                <label for="staffSpecialties">SPECIALTIES (COMMA SEPARATED)</label>
+                                <input id="staffSpecialties" required>
+                            </div>
+                            <div class="field full">
+                                <label for="staffAddress">HOSPITAL ADDRESS</label>
+                                <input id="staffAddress" required>
+                            </div>
+                            <div class="field full">
+                                <label class="checkrow"><input id="staffEmergency" type="checkbox"> Emergency services available</label>
+                            </div>
+                            <div class="field full">
+                                <button class="primary" type="submit">Save hospital information</button>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="card">
+                    <h2>Public listing preview</h2>
+                    <p class="muted small">This is how patients will see your hospital information.</p>
+                    <div id="staffPreview"></div>
+                </section>
+            </div>
+            <section class="card" style="margin-top:22px">
+                <div class="section-head"><div><h2>Doctor management</h2><p class="muted small">Add and maintain doctors for your assigned hospital only.</p></div></div>
+                <form id="staffDoctorForm" onsubmit="saveDoctor(event)">
+                    <input type="hidden" id="staffDoctorId">
+                    <div class="form-grid">
+                        <div class="field"><label>DOCTOR NAME</label><input id="staffDoctorName" required></div>
+                        <div class="field"><label>SPECIALTY</label><input id="staffDoctorSpecialty" required></div>
+                        <div class="field"><label>QUALIFICATION</label><input id="staffDoctorQualification"></div>
+                        <div class="field"><label>EXPERIENCE (YEARS)</label><input id="staffDoctorExperience" type="number" min="0" value="0"></div>
+                        <div class="field"><label>OPD TIMINGS</label><input id="staffDoctorTimings" placeholder="Mon-Sat, 10 AM - 2 PM"></div>
+                        <div class="field"><label class="checkrow"><input id="staffDoctorAvailable" type="checkbox" checked> Available for booking</label></div>
+                        <div class="field full"><button class="primary" type="submit">Save doctor</button> <button class="outline" type="button" onclick="resetDoctorForm()">Clear</button></div>
+                    </div>
+                </form>
+                <div id="staffDoctorList" style="margin-top:16px"></div>
+            </section>
+            <section class="card" style="margin-top:22px">
+                <div class="section-head"><div><h2>Appointment requests</h2><p class="muted small">Review requests for your assigned hospital and confirm or update their status.</p></div><button class="outline" type="button" onclick="renderStaffAppointments()">Refresh</button></div>
+                <div id="staffAppointmentList"><div class="empty">Loading appointment requests…</div></div>
+            </section>
+            <section class="card" style="margin-top:22px">
+                <div class="section-head"><div><h2>Patient reviews</h2><p class="muted small">Read feedback submitted for your assigned hospital.</p></div><button class="outline" type="button" onclick="renderStaffReviews()">Refresh</button></div>
+                <div id="staffReviewList"><div class="empty">Loading patient reviews…</div></div>
+            </section>
+        </div>
+    </section>
+</main>
+<!-- MAIN ADMIN DASHBOARD -->
+<main id="adminPage" class="hidden">
+    <section class="page">
+        <div class="container">
+            <div class="page-heading">
+                <div class="eyebrow">SYSTEM MANAGEMENT</div>
+                <h1>Administrator dashboard</h1>
+                <p class="muted">Manage hospitals, hospital-specific staff accounts and patient appointments.</p>
+            </div>
+
+            <div class="top-tabs">
+                <button class="active" onclick="showAdminTab('overview',this)">Overview</button>
+                <button onclick="showAdminTab('hospitals',this)">Hospitals</button>
+                <button onclick="showAdminTab('staff',this)">Staff accounts</button>
+                <button onclick="showAdminTab('doctors',this)">Doctors</button>
+                <button onclick="showAdminTab('appointments',this)">Appointments</button>
+                <button onclick="showAdminTab('reviews',this)">Patient reviews</button>
+            </div>
+
+            <!-- ADMIN OVERVIEW -->
+            <section id="adminOverview" class="admin-tab">
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="eyebrow">REGISTERED HOSPITALS</div>
+                        <h1 id="totalHospitals">0</h1>
+                        <p class="muted small">Hospitals in SmartCare</p>
+                    </div>
+                    <div class="card">
+                        <div class="eyebrow">HOSPITAL STAFF</div>
+                        <h1 id="totalStaff">0</h1>
+                        <p class="muted small">Staff accounts created by admin</p>
+                    </div>
+                    <div class="card">
+                        <div class="eyebrow">PATIENTS</div>
+                        <h1 id="totalPatients">0</h1>
+                        <p class="muted small">Registered patient accounts</p>
+                    </div>
+                    <div class="card">
+                        <div class="eyebrow">APPOINTMENTS</div>
+                        <h1 id="totalAppointments">0</h1>
+                        <p class="muted small">Total booking requests</p>
+                    </div>
+                    <div class="card">
+                        <div class="eyebrow">REGISTERED DOCTORS</div>
+                        <h1 id="totalDoctors">0</h1>
+                        <p class="muted small">Doctors listed by hospitals</p>
+                    </div>
+                    <div class="card">
+                        <div class="eyebrow">PATIENT REVIEWS</div>
+                        <h1 id="totalReviews">0</h1>
+                        <p class="muted small">Submitted patient feedback</p>
+                    </div>
+                </div>
+
+                <div class="card admin-extra">
+                    <h2>System overview</h2>
+                    <p class="muted">As the main administrator, you control hospital registration and staff access.</p>
+                    <div class="actions">
+                        <button class="primary" onclick="showAdminTab('hospitals')">+ Add hospital</button>
+                        <button class="light" onclick="showAdminTab('staff')">+ Create hospital staff</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HOSPITAL MANAGEMENT -->
+            <section id="adminHospitals" class="admin-tab hidden">
+                <div class="card">
+                    <div class="section-head">
+                        <div>
+                            <h2>Hospital management</h2>
+                            <p class="muted small">Add, edit or remove hospitals from the directory.</p>
+                        </div>
+                        <button class="primary" onclick="openHospitalModal()">+ Add hospital</button>
+                    </div>
+                    <div id="adminHospitalList"></div>
+                </div>
+            </section>
+
+            <!-- STAFF MANAGEMENT -->
+            <section id="adminStaff" class="admin-tab hidden">
+                <div class="card">
+                    <div class="section-head">
+                        <div>
+                            <h2>Hospital staff management</h2>
+                            <p class="muted small">Only administrators can create staff accounts. Every staff account must belong to one hospital.</p>
+                        </div>
+                        <button class="primary" onclick="openStaffModal()">+ Add staff</button>
+                    </div>
+
+                    <div class="notice">
+                        <strong>Access restriction:</strong>
+                        Staff members can update only the hospital assigned to them.
+                        They cannot select or modify another hospital.
+                    </div>
+
+                    <div id="adminStaffList" style="margin-top:18px"></div>
+                </div>
+            </section>
+
+            <!-- DOCTOR DIRECTORY MONITORING -->
+            <section id="adminDoctors" class="admin-tab hidden">
+                <div class="card"><div class="section-head"><div><h2>Registered doctors</h2><p class="muted small">Read-only overview of doctors added by hospital staff.</p></div><button class="outline" type="button" onclick="renderAdminDoctors()">Refresh</button></div><div id="adminDoctorList"></div></div>
+            </section>
+
+            <!-- REVIEW MONITORING -->
+            <section id="adminReviews" class="admin-tab hidden">
+                <div class="card"><h2>Patient reviews</h2><p class="muted small">Review feedback submitted by authenticated patients.</p><div id="adminReviewList"></div></div>
+            </section>
+
+            <!-- APPOINTMENT MANAGEMENT -->
+            <section id="adminAppointments" class="admin-tab hidden">
+                <div class="card">
+                    <h2>All appointment requests</h2>
+                    <p class="muted small">View OPD and emergency visit requests from patients.</p>
+                    <div id="adminAppointmentList"></div>
+                </div>
+            </section>
+        </div>
+    </section>
+</main>
+
+<!-- HOSPITAL ADD / EDIT MODAL -->
+<div id="hospitalModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h2 id="hospitalModalTitle">Add hospital</h2>
+            <button class="outline small-btn" onclick="closeModal('hospitalModal')">✕</button>
+        </div>
+
+        <form id="hospitalForm" onsubmit="saveHospital(event)">
+            <input type="hidden" id="hospitalEditId">
+
+            <div class="form-grid" style="margin-top:18px">
+                <div class="field full">
+                    <label>HOSPITAL NAME</label>
+                    <input id="hospitalName" required>
+                </div>
+
+                <div class="field full">
+                    <label>ADDRESS</label>
+                    <input id="hospitalAddress" required>
+                </div>
+
+                <div class="field">
+                    <label>PHONE NUMBER</label>
+                    <input id="hospitalPhone" type="tel" required>
+                </div>
+
+                <div class="field">
+                    <label>DOCTORS AVAILABLE</label>
+                    <input id="hospitalDoctors" type="number" min="0" required>
+                </div>
+
+                <div class="field">
+                    <label>GENERAL BEDS</label>
+                    <input id="hospitalBeds" type="number" min="0" required>
+                </div>
+
+                <div class="field">
+                    <label>ICU BEDS</label>
+                    <input id="hospitalIcu" type="number" min="0" required>
+                </div>
+
+                <div class="field">
+                    <label>OPD SLOTS</label>
+                    <input id="hospitalOpd" type="number" min="0" required>
+                </div>
+
+                <div class="field">
+                    <label>SPECIALTIES</label>
+                    <input id="hospitalSpecialties" placeholder="General, Cardiology" required>
+                </div>
+
+                <div class="field">
+                    <label>LATITUDE</label>
+                    <input id="hospitalLat" type="number" step="any" required>
+                </div>
+
+                <div class="field">
+                    <label>LONGITUDE</label>
+                    <input id="hospitalLng" type="number" step="any" required>
+                </div>
+
+                <div class="field full">
+                    <label class="checkrow">
+                        <input id="hospitalEmergency" type="checkbox">
+                        Emergency services available
+                    </label>
+                </div>
+
+                <div class="field full">
+                    <button class="primary" type="submit">Save hospital</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- CREATE STAFF MODAL -->
+<div id="staffModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h2>Create hospital staff account</h2>
+            <button class="outline small-btn" onclick="closeModal('staffModal')">✕</button>
+        </div>
+
+        <p class="muted small">
+            Select the hospital this staff member works for.
+            Their access will be restricted to that hospital.
+        </p>
+
+        <form id="createStaffForm" onsubmit="createStaff(event)">
+            <div class="field" style="margin-top:15px">
+                <label>STAFF NAME</label>
+                <input id="newStaffName" required placeholder="Enter staff name">
+            </div>
+
+            <div class="field" style="margin-top:13px">
+                <label>STAFF EMAIL</label>
+                <input id="newStaffEmail" type="email" required placeholder="staff@example.com">
+            </div>
+
+            <div class="field" style="margin-top:13px">
+                <label>TEMPORARY PASSWORD</label>
+                <input id="newStaffPassword" type="password" minlength="8" required>
+            </div>
+
+            <div class="field" style="margin-top:13px">
+                <label>ASSIGN HOSPITAL</label>
+                <select id="newStaffHospital" required></select>
+            </div>
+
+            <div class="notice">
+                The staff account will be linked to the selected hospital.
+                Staff cannot change this assignment themselves.
+            </div>
+
+            <button class="primary" type="submit" style="width:100%;margin-top:15px">
+                Create staff account
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- APPOINTMENT MODAL -->
+<div id="appointmentModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h2>Book an appointment</h2>
+            <button class="outline small-btn" onclick="closeModal('appointmentModal')">✕</button>
+        </div>
+
+        <form id="appointmentForm" onsubmit="bookAppointment(event)">
+            <input type="hidden" id="bookingHospitalId">
+            <input type="hidden" id="bookingDoctorId">
+
+            <div id="bookingHospitalName" class="success-note"></div>
+
+            <div class="field" style="margin-top:13px">
+                <label>PATIENT NAME</label>
+                <input id="bookingName" required>
+            </div>
+
+            <div class="field" style="margin-top:13px">
+                <label>MOBILE NUMBER</label>
+                <input id="bookingPhone" type="tel" pattern="[0-9+\-\s]{10,15}" required>
+            </div>
+
+            <div class="field" style="margin-top:13px">
+                <label>APPOINTMENT TYPE</label>
+                <select id="bookingType">
+                    <option value="OPD">OPD consultation</option>
+                    <option value="Emergency">Emergency visit request</option>
+                </select>
+            </div>
+
+            <div class="field" style="margin-top:13px">
+                <label>DATE OF CHECKUP</label>
+                <input id="bookingDate" type="date" required>
+            </div>
+
+            <div class="field" style="margin-top:13px">
+                <label>APPOINTMENT TIME</label>
+                <input id="bookingTime" type="time" value="09:00" required>
+            </div>
+            <div class="field" style="margin-top:13px">
+                <label>SELECT AVAILABLE DOCTOR</label>
+                <select id="bookingDoctorSelect" required>
+                    <option value="">Select a doctor</option>
+                </select>
+                <small class="muted">Only doctors added by this hospital are shown.</small>
+            </div>
+
+            <button class="primary" type="submit" style="width:100%;margin-top:18px">
+                Submit appointment request
+            </button>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<footer>
+    SmartCare AI · AI-Based Intelligent Hospital Recommendation System<br>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+// Firebase Authentication + authenticated Flask API
+const firebaseConfig = {
+  apiKey: "AIzaSyCXMcMylN3Ed7TWD83TQ79_lTenHwAfAYk",
+  authDomain: "smartcare-8f321.firebaseapp.com",
+  projectId: "smartcare-8f321",
+  storageBucket: "smartcare-8f321.firebasestorage.app",
+  messagingSenderId: "733601762426",
+  appId: "1:733601762426:web:24f9fc0f8d49a51c13bfc3",
+  measurementId: "G-RPFXHXP1BZ"
+};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const smartcareAuth = firebase.auth();
+// Local development uses Flask on localhost. After deployment, replace the
+// production placeholder with the actual Render backend URL (no trailing slash).
+const API_BASE = window.SMARTCARE_API_BASE || (
+  ["localhost", "127.0.0.1"].includes(window.location.hostname)
+    ? "http://127.0.0.1:5000"
+    : "https://YOUR-SMARTCARE-BACKEND.onrender.com"
+);
+let liveDoctors = [];
+async function apiRequest(path, options = {}) {
+  const token = smartcareAuth.currentUser ? await smartcareAuth.currentUser.getIdToken() : null;
+  const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+  if (token) headers.Authorization = "Bearer " + token;
+  const response = await fetch(API_BASE + path, { ...options, headers });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || data.message || `Request failed (${response.status})`);
+  return data;
+}
+
+/* ==========================================
+   SMARTCARE AI - APPLICATION DATA
+========================================== */
+
+const DB = {
+    users: "smartcare_users_v2",
+    hospitals: "smartcare_hospitals_v2",
+    appointments: "smartcare_appointments_v2",
+    session: "smartcare_session_v2"
+};
+
+function readData(key, fallback) {
+    try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function writeData(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+}
+
+function getUsers() {
+    return readData(DB.users, []);
+}
+
+function getHospitals() {
+    return readData(DB.hospitals, []);
+}
+
+// Fetch hospital data from Flask backend
+async function loadHospitalsFromBackend() {
+    try {
+        const response = await fetch(API_BASE + "/api/hospitals");
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch hospitals");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.hospitals)) {
+            throw new Error("Invalid hospital data received from backend");
+        }
+
+        console.log("Hospitals received from backend:", data.hospitals);
+
+        return data.hospitals;
+
+    } catch (error) {
+        console.error("Hospital API error:", error);
+        return [];
+    }
+}
+function getAppointments() {
+    return readData(DB.appointments, []);
+}
+
+function currentUser() {
+    return readData(DB.session, null);
+}
+
+function saveSession(user) {
+    writeData(DB.session, user);
+}
+
+function makeId(prefix) {
+    return prefix + "_" + Date.now().toString(36) +
+        Math.random().toString(36).slice(2, 7);
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function toast(message) {
+    const element = document.getElementById("toast");
+    element.textContent = message;
+    element.classList.remove("hidden");
+
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+        element.classList.add("hidden");
+    }, 3000);
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.add("hidden");
+}
+
+/* ==========================================
+   INITIAL SAMPLE DATA
+========================================== */
+
+function initializeData() {
+    // Authentication and roles are controlled by Firebase Authentication + Firestore.
+    // Never seed a demo administrator or store passwords in localStorage.
+
+    let hospitals = getHospitals();
+
+    if (hospitals.length === 0) {
+        hospitals = [
+            {
+                id: "hosp_1",
+                name: "GreenLife Multispeciality Hospital",
+                address: "Whitefield, Bengaluru",
+                phone: "9876543210",
+                doctors: 18,
+                beds: 25,
+                icu: 5,
+                opd: 30,
+                specialties: ["General", "Cardiology", "Orthopaedics", "Emergency"],
+                emergency: true,
+                lat: 12.9698,
+                lng: 77.7500
+            },
+            {
+                id: "hosp_2",
+                name: "CityCare Medical Centre",
+                address: "Marathahalli, Bengaluru",
+                phone: "9876543211",
+                doctors: 12,
+                beds: 15,
+                icu: 3,
+                opd: 20,
+                specialties: ["General", "Paediatrics", "Cardiology"],
+                emergency: true,
+                lat: 12.9591,
+                lng: 77.6974
+            },
+            {
+                id: "hosp_3",
+                name: "Sunrise Health Hospital",
+                address: "KR Puram, Bengaluru",
+                phone: "9876543212",
+                doctors: 10,
+                beds: 12,
+                icu: 2,
+                opd: 16,
+                specialties: ["General", "Orthopaedics", "Emergency"],
+                emergency: true,
+                lat: 13.0075,
+                lng: 77.6950
+            },
+            {
+                id: "hosp_4",
+                name: "Hope Multispeciality Hospital",
+                address: "Hoodi, Bengaluru",
+                phone: "9876543213",
+                doctors: 8,
+                beds: 10,
+                icu: 1,
+                opd: 12,
+                specialties: ["General", "Paediatrics"],
+                emergency: false,
+                lat: 12.9915,
+                lng: 77.7130
+            }
+        ];
+
+        writeData(DB.hospitals, hospitals);
+    }
+
+    let appointments = getAppointments();
+    if (!Array.isArray(appointments)) writeData(DB.appointments, []);
+}
+
+/* ==========================================
+   PAGE NAVIGATION
+========================================== */
+
+const pageIds = [
+    "loginPage",
+    "patientPage",
+    "emergencyPage",
+    "staffPage",
+    "adminPage"
+];
+
+function showPage(id) {
+    pageIds.forEach(pageId => {
+        document.getElementById(pageId).classList.toggle("hidden", pageId !== id);
+    });
+
+    const user = currentUser();
+
+    document.getElementById("loginNav").classList.toggle("hidden", !!user);
+    document.getElementById("logoutNav").classList.toggle("hidden", !user);
+
+    if (id === "patientPage") {
+        renderHospitals();
+        renderDoctors();
+        renderPatientAppointments();
+        setTimeout(initPatientMap, 100);
+    }
+
+    if (id === "emergencyPage") {
+        renderEmergencyHospitals();
+        setTimeout(initEmergencyMap, 100);
+    }
+
+    if (id === "adminPage") {
+        renderAdminDashboard();
+    }
+
+    if (id === "staffPage") {
+        loadStaffDashboard();
+    }
+}
+
+function showLogin() {
+    showPage("loginPage");
+}
+
+async function logout() {
+    try { await smartcareAuth.signOut(); } catch (e) { console.warn(e); }
+    localStorage.removeItem(DB.session);
+    toast("You have logged out.");
+    showLogin();
+}
+
+/* ==========================================
+   LOGIN / REGISTRATION
+========================================== */
+
+let isRegistering = false;
+
+function toggleRegister() {
+    const role = document.getElementById("role").value;
+
+    if (role !== "patient") {
+        toast("Only patients can self-register. Staff and admins are created by the administrator.");
+        return;
+    }
+
+    isRegistering = !isRegistering;
+
+    document.getElementById("registerFields").classList.toggle("hidden", !isRegistering);
+    document.getElementById("authSubmit").textContent =
+        isRegistering ? "Create account →" : "Sign in →";
+
+    document.getElementById("switchAuth").textContent =
+        isRegistering ? "Already have an account? Sign in" : "Create patient account";
+
+    document.getElementById("loginError").textContent = "";
+}
+
+document.getElementById("role").addEventListener("change", () => {
+    isRegistering = false;
+    document.getElementById("registerFields").classList.add("hidden");
+    document.getElementById("authSubmit").textContent = "Sign in →";
+    document.getElementById("switchAuth").classList.remove("hidden");
+    document.getElementById("switchAuth").textContent =
+        "Create patient account";
+});
+
+async function login() {
+    const requestedRole = document.getElementById("role").value;
+    const email = document.getElementById("username").value.trim().toLowerCase();
+    const password = document.getElementById("password").value;
+    const error = document.getElementById("loginError");
+    error.textContent = "";
+    try {
+        if (!email || !password) throw new Error("Enter your email and password.");
+        let credential;
+        if (isRegistering && requestedRole === "patient") {
+            const name = document.getElementById("regName").value.trim();
+            const phone = document.getElementById("regPhone").value.trim();
+            if (!name || !phone) throw new Error("Enter your name and mobile number.");
+            if (password.length < 6) throw new Error("Password must contain at least 6 characters.");
+            credential = await smartcareAuth.createUserWithEmailAndPassword(email, password);
+            await credential.user.updateProfile({ displayName: name });
+            await apiRequest("/api/auth/profile", { method: "POST", body: JSON.stringify({ name, phone }) });
+        } else {
+            credential = await smartcareAuth.signInWithEmailAndPassword(email, password);
+
+            // The project owner's configured Firebase UID is promoted by the backend
+            // only after a successful Firebase sign-in. The browser cannot assign roles.
+            if (requestedRole === "admin") {
+                try {
+                    await apiRequest("/api/auth/bootstrap-admin", {
+                        method: "POST",
+                        body: JSON.stringify({ name: credential.user.displayName || "Main Administrator" })
+                    });
+                } catch (bootstrapError) {
+                    // Continue to profile lookup so an already-bootstrapped admin can sign in.
+                    // If not bootstrapped, the profile lookup will explain the missing profile.
+                    console.warn("Admin bootstrap not completed:", bootstrapError.message);
+                }
+            }
+
+            const result = await apiRequest("/api/auth/profile");
+            const profile = result.profile || {};
+            if (profile.role !== requestedRole) throw new Error("This account is not registered as the selected account type.");
+            saveSession({ id: profile.uid || credential.user.uid, name: profile.name || credential.user.displayName || email, email, role: profile.role, hospitalId: profile.hospital_id || null });
+            toast("Welcome, " + (profile.name || email) + "!");
+            if (profile.role === "patient") showPage("patientPage");
+            else if (profile.role === "staff") showPage("staffPage");
+            else if (profile.role === "admin") showPage("adminPage");
+            return;
+        }
+        const profileResult = await apiRequest("/api/auth/profile");
+        const profile = profileResult.profile || {};
+        saveSession({ id: credential.user.uid, name: profile.name || credential.user.displayName || email, email, role: profile.role || "patient" });
+        toast("Patient account created successfully.");
+        showPage("patientPage");
+    } catch (e) {
+        error.textContent = e.message || "Authentication failed.";
+        if (smartcareAuth.currentUser && !readData(DB.session, null)) {
+            // Keep the Firebase session available for a corrected retry.
+        }
+    }
+}
+
+/* ==========================================
+   ACCESS CONTROL HELPERS
+========================================== */
+
+function requireRole(role) {
+    const user = currentUser();
+
+    if (!user || user.role !== role) {
+        toast("Access denied. Please log in with the correct account.");
+        showLogin();
+        return false;
+    }
+
+    return true;
+}
+
+function requireAdmin() {
+    return requireRole("admin");
+}
+
+function requireStaff() {
+    return requireRole("staff");
+}
+
+function getAssignedHospital() {
+    const user = currentUser();
+
+    if (!user || user.role !== "staff" || !user.hospitalId) {
+        return null;
+    }
+
+    return getHospitals().find(hospital =>
+        String(hospital.id) === String(user.hospitalId)
+    ) || null;
+}
+
+/* ==========================================
+   ADMIN TAB NAVIGATION
+========================================== */
+
+function showAdminTab(tab, button) {
+    if (!requireAdmin()) return;
+
+    document.querySelectorAll(".admin-tab").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    const target = document.getElementById("admin" +
+        tab.charAt(0).toUpperCase() + tab.slice(1));
+
+    if (target) target.classList.remove("hidden");
+
+    document.querySelectorAll(".top-tabs button").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    if (button) button.classList.add("active");
+
+    if (tab === "hospitals") renderAdminHospitals();
+    if (tab === "staff") renderAdminStaff();
+    if (tab === "doctors") renderAdminDoctors();
+    if (tab === "appointments") renderAdminAppointments();
+    if (tab === "reviews") renderAdminReviews();
+}
+
+/* ==========================================
+   ADMIN DASHBOARD DATA
+========================================== */
+
+async function renderAdminDashboard() {
+    if (!requireAdmin()) return;
+    try {
+        const result = await apiRequest("/api/admin/summary");
+        const summary = result.summary || {};
+        document.getElementById("totalHospitals").textContent = summary.hospitals ?? 0;
+        document.getElementById("totalStaff").textContent = summary.staff ?? 0;
+        document.getElementById("totalPatients").textContent = summary.patients ?? 0;
+        document.getElementById("totalAppointments").textContent = summary.appointments ?? 0;
+        document.getElementById("totalDoctors").textContent = summary.doctors ?? 0;
+        document.getElementById("totalReviews").textContent = summary.reviews ?? 0;
+    } catch (error) {
+        console.warn("Live admin summary unavailable:", error);
+        const users = getUsers(), hospitals = getHospitals(), appointments = getAppointments();
+        document.getElementById("totalHospitals").textContent = hospitals.length;
+        document.getElementById("totalStaff").textContent = users.filter(user => user.role === "staff").length;
+        document.getElementById("totalPatients").textContent = users.filter(user => user.role === "patient").length;
+        document.getElementById("totalAppointments").textContent = appointments.length;
+        document.getElementById("totalDoctors").textContent = liveDoctors.length;
+        document.getElementById("totalReviews").textContent = "—";
+    }
+    renderAdminHospitals();
+    renderAdminStaff();
+    renderAdminDoctors();
+    renderAdminAppointments();
+}
+
+async function renderAdminDoctors() {
+    if (!requireAdmin()) return;
+    const box = document.getElementById("adminDoctorList");
+    if (!box) return;
+    box.innerHTML = '<div class="empty">Loading registered doctors…</div>';
+    try {
+        const result = await apiRequest("/api/doctors");
+        const doctors = result.doctors || [];
+        const hospitals = getHospitals();
+        if (!doctors.length) { box.innerHTML = '<div class="empty">No doctors have been added yet.</div>'; return; }
+        box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>DOCTOR</th><th>SPECIALTY</th><th>HOSPITAL</th><th>QUALIFICATION</th><th>EXPERIENCE</th><th>AVAILABILITY</th></tr></thead><tbody>${doctors.map(d => { const h = hospitals.find(x => String(x.id) === String(d.hospital_id)); return `<tr><td>${escapeHTML(d.name || "")}</td><td>${escapeHTML(d.specialty || "")}</td><td>${escapeHTML(h?.name || d.hospital_id || "")}</td><td>${escapeHTML(d.qualification || "—")}</td><td>${escapeHTML(d.experience ?? 0)} years</td><td>${d.available === false ? "Unavailable" : "Available"}</td></tr>`; }).join("")}</tbody></table></div>`;
+    } catch (error) { box.innerHTML = `<div class="empty">${escapeHTML(error.message || "Could not load doctors.")}</div>`; }
+}
+
+/* ==========================================
+   ADMIN: ADD / EDIT HOSPITAL
+========================================== */
+
+function openHospitalModal(id = null) {
+    if (!requireAdmin()) return;
+
+    const form = document.getElementById("hospitalForm");
+    form.reset();
+
+    document.getElementById("hospitalEditId").value = "";
+
+    if (id) {
+        const hospital = getHospitals().find(item => item.id === id);
+        if (!hospital) return;
+
+        document.getElementById("hospitalModalTitle").textContent = "Edit hospital";
+        document.getElementById("hospitalEditId").value = hospital.id;
+        document.getElementById("hospitalName").value = hospital.name;
+        document.getElementById("hospitalAddress").value = hospital.address;
+        document.getElementById("hospitalPhone").value = hospital.phone;
+        document.getElementById("hospitalDoctors").value = hospital.doctors;
+        document.getElementById("hospitalBeds").value = hospital.beds;
+        document.getElementById("hospitalIcu").value = hospital.icu;
+        document.getElementById("hospitalOpd").value = hospital.opd;
+        document.getElementById("hospitalSpecialties").value = hospital.specialties.join(", ");
+        document.getElementById("hospitalLat").value = hospital.lat;
+        document.getElementById("hospitalLng").value = hospital.lng;
+        document.getElementById("hospitalEmergency").checked = hospital.emergency;
+    } else {
+        document.getElementById("hospitalModalTitle").textContent = "Add hospital";
+        document.getElementById("hospitalLat").value = "12.9716";
+        document.getElementById("hospitalLng").value = "77.5946";
+    }
+
+    document.getElementById("hospitalModal").classList.remove("hidden");
+}
+
+// ADD / EDIT HOSPITAL IN FIRESTORE
+async function saveHospital(event) {
+    event.preventDefault();
+
+    if (!requireAdmin()) return;
+
+    const editId = document.getElementById("hospitalEditId").value;
+
+    const hospital = {
+        id: editId || makeId("hosp"),
+        name: document.getElementById("hospitalName").value.trim(),
+        address: document.getElementById("hospitalAddress").value.trim(),
+        phone: document.getElementById("hospitalPhone").value.trim(),
+        doctors: Number(document.getElementById("hospitalDoctors").value),
+        beds: Number(document.getElementById("hospitalBeds").value),
+        icu: Number(document.getElementById("hospitalIcu").value),
+        opd: Number(document.getElementById("hospitalOpd").value),
+        specialties: document.getElementById("hospitalSpecialties")
+            .value.split(",").map(x => x.trim()).filter(Boolean),
+        emergency: document.getElementById("hospitalEmergency").checked,
+        lat: Number(document.getElementById("hospitalLat").value),
+        lng: Number(document.getElementById("hospitalLng").value)
+    };
+
+    try {
+        await apiRequest(editId ? `/api/hospitals/${encodeURIComponent(editId)}` : "/api/hospitals", {
+            method: editId ? "PUT" : "POST", body: JSON.stringify(hospital)
+        });
+
+        await refreshHospitals();
+
+        closeModal("hospitalModal");
+        renderAdminDashboard();
+
+        toast(editId
+            ? "Hospital updated in Firebase!"
+            : "Hospital added to Firebase!");
+
+    } catch (error) {
+        console.error(error);
+        toast(error.message);
+    }
+}
+async function deleteHospital(id) {
+    if (!requireAdmin()) return;
+
+    const users = getUsers();
+
+    const assignedStaff = users.filter(user =>
+        user.role === "staff" &&
+        String(user.hospitalId) === String(id)
+    );
+
+    if (assignedStaff.length > 0) {
+        toast("Remove assigned staff before deleting this hospital.");
+        return;
+    }
+
+    if (!confirm("Delete this hospital?")) return;
+
+    try {
+        await apiRequest(`/api/hospitals/${encodeURIComponent(id)}`, { method: "DELETE" });
+
+        await refreshHospitals();
+
+        renderAdminDashboard();
+
+        toast("Hospital deleted from Firebase!");
+
+    } catch (error) {
+        console.error(error);
+        toast(error.message);
+    }
+}
+
+
+// REFRESH HOSPITAL DATA FROM FIRESTORE THROUGH FLASK
+async function refreshHospitals() {
+    const response = await fetch(API_BASE + "/api/hospitals");
+
+    if (!response.ok) {
+        throw new Error("Could not load hospital data");
+    }
+
+    const data = await response.json();
+
+    const formatted = data.hospitals.map(hospital => ({
+        ...hospital,
+        id: String(hospital.id),
+        beds: hospital.available_beds ?? hospital.beds ?? 0,
+        icu: hospital.icu_beds ?? hospital.icu ?? 0
+    }));
+
+    writeData(DB.hospitals, formatted);
+
+    return formatted;
+}
+
+
+function renderAdminHospitals() {
+    if (!requireAdmin()) return;
+
+    const hospitals = getHospitals();
+    const container = document.getElementById("adminHospitalList");
+
+    if (!hospitals.length) {
+        container.innerHTML = '<div class="empty">No hospitals added yet.</div>';
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>HOSPITAL</th>
+                    <th>PHONE</th>
+                    <th>DOCTORS</th>
+                    <th>BEDS</th>
+                    <th>STAFF</th>
+                    <th>ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody>
+            ${hospitals.map(h => {
+                const staffCount = getUsers().filter(u =>
+                    u.role === "staff" && u.hospitalId === h.id
+                ).length;
+
+                return `
+                <tr>
+                    <td><strong>${escapeHTML(h.name)}</strong><br>
+                    <span class="muted">${escapeHTML(h.address)}</span></td>
+                    <td>${escapeHTML(h.phone)}</td>
+                    <td>${h.doctors}</td>
+                    <td>${h.beds}</td>
+                    <td>${staffCount}</td>
+                    <td>
+                        <button class="light small-btn" onclick="openHospitalModal('${h.id}')">Edit</button>
+                        <button class="danger small-btn" onclick="deleteHospital('${h.id}')">Delete</button>
+                    </td>
+                </tr>`;
+            }).join("")}
+            </tbody>
+        </table>
+        </div>`;
+}
+
+/* ==========================================
+   ADMIN: CREATE HOSPITAL-SPECIFIC STAFF
+========================================== */
+
+function openStaffModal() {
+    if (!requireAdmin()) return;
+
+    const hospitals = getHospitals();
+    const select = document.getElementById("newStaffHospital");
+
+    if (!hospitals.length) {
+        toast("Add a hospital before creating a staff account.");
+        return;
+    }
+
+    select.innerHTML = hospitals.map(h =>
+        `<option value="${h.id}">${escapeHTML(h.name)}</option>`
+    ).join("");
+
+    document.getElementById("createStaffForm").reset();
+    document.getElementById("staffModal").classList.remove("hidden");
+}
+
+async function createStaff(event) {
+    event.preventDefault();
+    if (!requireAdmin()) return;
+    const name = document.getElementById("newStaffName").value.trim();
+    const email = document.getElementById("newStaffEmail").value.trim().toLowerCase();
+    const password = document.getElementById("newStaffPassword").value;
+    const hospitalId = document.getElementById("newStaffHospital").value;
+    if (password.length < 8) { toast("Use a password with at least 8 characters."); return; }
+    try {
+        await apiRequest("/api/admin/staff", { method: "POST", body: JSON.stringify({name, email, password, hospital_id: hospitalId}) });
+        closeModal("staffModal");
+        document.getElementById("createStaffForm").reset();
+        await renderAdminStaff();
+        toast("Firebase staff account created successfully.");
+    } catch (error) { toast(error.message || "Could not create staff account."); }
+}
+
+async function renderAdminStaff() {
+    if (!requireAdmin()) return;
+    const container = document.getElementById("adminStaffList");
+    container.innerHTML = '<div class="empty">Loading staff accounts…</div>';
+    try {
+        const result = await apiRequest("/api/admin/staff");
+        const staff = result.staff || [];
+        if (!staff.length) { container.innerHTML = '<div class="empty">No staff accounts created yet.</div>'; return; }
+        container.innerHTML = `<div class="table-wrap"><table><thead><tr><th>STAFF NAME</th><th>EMAIL</th><th>ASSIGNED HOSPITAL</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody>${staff.map(u => `<tr><td>${escapeHTML(u.name || "")}</td><td>${escapeHTML(u.email || "")}</td><td><strong>${escapeHTML(u.hospital_name || u.hospital_id || "Unavailable")}</strong></td><td>${u.active === false ? "Deactivated" : "Active"}</td><td>${u.active === false ? "—" : `<button class="danger small-btn" onclick="deleteStaff('${String(u.uid).replace(/'/g,"\\'")}')">Deactivate</button>`}</td></tr>`).join("")}</tbody></table></div>`;
+    } catch (error) { container.innerHTML = `<div class="empty">${escapeHTML(error.message)}</div>`; }
+}
+
+async function deleteStaff(uid) {
+    if (!requireAdmin() || !uid) return;
+    if (!confirm("Deactivate this staff login? Their account history will be retained.")) return;
+    try {
+        await apiRequest("/api/admin/staff", {method: "DELETE", body: JSON.stringify({uid})});
+        await renderAdminStaff();
+        toast("Staff account deactivated.");
+    } catch (error) { toast(error.message || "Could not deactivate staff account."); }
+}
+
+</script>
+<script>
+/* ==========================================
+   STAFF DASHBOARD
+   Staff can update ONLY their assigned hospital.
+========================================== */
+
+function loadStaffDashboard() {
+    if (!requireStaff()) return;
+
+    const user = currentUser();
+    const hospital = getAssignedHospital();
+
+    if (!hospital) {
+        toast("Your assigned hospital is unavailable. Contact the administrator.");
+        logout();
+        return;
+    }
+
+    // The hospital selector is disabled and contains only the assigned hospital.
+    const select = document.getElementById("staffHospital");
+    select.innerHTML = `
+        <option value="${hospital.id}">
+            ${escapeHTML(hospital.name)}
+        </option>
+    `;
+    select.value = hospital.id;
+
+    document.getElementById("staffPhone").value = hospital.phone || "";
+    document.getElementById("staffDoctors").value = hospital.doctors;
+    document.getElementById("staffBeds").value = hospital.beds;
+    document.getElementById("staffIcu").value = hospital.icu;
+    document.getElementById("staffOpd").value = hospital.opd;
+    document.getElementById("staffSpecialties").value =
+        hospital.specialties.join(", ");
+    document.getElementById("staffAddress").value = hospital.address;
+    document.getElementById("staffEmergency").checked = hospital.emergency;
+
+    renderStaffPreview(hospital);
+    loadStaffDoctors();
+    renderStaffAppointments();
+    renderStaffReviews();
+}
+
+async function saveStaff(event) {
+    event.preventDefault();
+
+    if (!requireStaff()) return;
+
+    const user = currentUser();
+    const assignedHospitalId = user.hospitalId;
+
+    if (!assignedHospitalId) {
+        toast("No hospital assigned to your account.");
+        return;
+    }
+
+    const hospital = getHospitals().find(item =>
+        String(item.id) === String(assignedHospitalId)
+    );
+
+    if (!hospital) {
+        toast("Assigned hospital not found.");
+        return;
+    }
+
+    const updatedHospital = {
+        ...hospital,
+        phone: document.getElementById("staffPhone").value.trim(),
+        doctors: Number(document.getElementById("staffDoctors").value),
+        beds: Number(document.getElementById("staffBeds").value),
+        icu: Number(document.getElementById("staffIcu").value),
+        opd: Number(document.getElementById("staffOpd").value),
+        specialties: document.getElementById("staffSpecialties")
+            .value.split(",").map(value => value.trim()).filter(Boolean),
+        address: document.getElementById("staffAddress").value.trim(),
+        emergency: document.getElementById("staffEmergency").checked
+    };
+
+    try {
+        await apiRequest(`/api/hospitals/${encodeURIComponent(assignedHospitalId)}`, {
+            method: "PUT", body: JSON.stringify(updatedHospital)
+        });
+
+        await refreshHospitals();
+
+        const refreshed = getHospitals().find(item =>
+            String(item.id) === String(assignedHospitalId)
+        );
+
+        renderStaffPreview(refreshed);
+
+        toast("Hospital information updated in Firebase!");
+
+    } catch (error) {
+        console.error(error);
+        toast(error.message);
+    }
+}
+
+function resetDoctorForm() {
+    document.getElementById("staffDoctorForm")?.reset();
+    document.getElementById("staffDoctorId").value = "";
+    document.getElementById("staffDoctorAvailable").checked = true;
+}
+async function loadStaffDoctors() {
+    const user = currentUser();
+    const box = document.getElementById("staffDoctorList");
+    if (!box || !user?.hospitalId) return;
+    box.innerHTML = '<div class="empty">Loading doctors…</div>';
+    try {
+        const data = await apiRequest(`/api/doctors?hospital_id=${encodeURIComponent(user.hospitalId)}`);
+        const doctors = data.doctors || [];
+        box.innerHTML = doctors.length ? `<div class="table-wrap"><table><thead><tr><th>DOCTOR</th><th>SPECIALTY</th><th>EXPERIENCE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody>${doctors.map(d=>`<tr><td>${escapeHTML(d.name)}</td><td>${escapeHTML(d.specialty)}</td><td>${Number(d.experience)||0} years</td><td>${d.available===false?'Unavailable':'Available'}</td><td><button class="outline small-btn" onclick="editDoctor('${d.id}')">Edit</button> <button class="danger small-btn" onclick="removeDoctor('${d.id}')">Delete</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No doctors added yet.</div>';
+        liveDoctors = (liveDoctors.filter(d=>String(d.hospitalId)!==String(user.hospitalId))).concat(doctors.map(d=>({...d,hospitalId:d.hospital_id})))
+    } catch(e) { box.innerHTML = `<div class="empty">${escapeHTML(e.message)}</div>`; }
+}
+async function saveDoctor(event) {
+    event.preventDefault();
+    if (!requireStaff()) return;
+    const id=document.getElementById('staffDoctorId').value;
+    const body={name:document.getElementById('staffDoctorName').value.trim(),specialty:document.getElementById('staffDoctorSpecialty').value.trim(),qualification:document.getElementById('staffDoctorQualification').value.trim(),experience:Number(document.getElementById('staffDoctorExperience').value||0),timings:document.getElementById('staffDoctorTimings').value.trim(),available:document.getElementById('staffDoctorAvailable').checked};
+    try { await apiRequest(id?`/api/doctors/${encodeURIComponent(id)}`:'/api/doctors',{method:id?'PUT':'POST',body:JSON.stringify({...body,hospital_id:currentUser().hospitalId})}); resetDoctorForm(); await loadStaffDoctors(); await renderDoctors(); toast('Doctor information saved.'); }
+    catch(e){toast(e.message||'Could not save doctor.');}
+}
+async function editDoctor(id) {
+    try { const data=await apiRequest(`/api/doctors?hospital_id=${encodeURIComponent(currentUser().hospitalId)}`); const d=(data.doctors||[]).find(x=>x.id===id); if(!d)return; document.getElementById('staffDoctorId').value=d.id; document.getElementById('staffDoctorName').value=d.name||''; document.getElementById('staffDoctorSpecialty').value=d.specialty||''; document.getElementById('staffDoctorQualification').value=d.qualification||''; document.getElementById('staffDoctorExperience').value=d.experience||0; document.getElementById('staffDoctorTimings').value=d.timings||''; document.getElementById('staffDoctorAvailable').checked=d.available!==false; document.getElementById('staffDoctorForm').scrollIntoView({behavior:'smooth'}); }
+    catch(e){toast(e.message);}
+}
+async function removeDoctor(id) { if(!confirm('Delete this doctor?'))return; try{await apiRequest(`/api/doctors/${encodeURIComponent(id)}`,{method:'DELETE'});await loadStaffDoctors();await renderDoctors();toast('Doctor deleted.');}catch(e){toast(e.message);} }
+
+function renderStaffPreview(hospital) {
+    const container = document.getElementById("staffPreview");
+
+    if (!hospital) {
+        container.innerHTML = "";
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="hospital">
+            <div class="hospital-top">
+                <div class="hospital-title">
+                    <div class="hospital-icon">🏥</div>
+                    <div>
+                        <h3>${escapeHTML(hospital.name)}</h3>
+                        <p class="muted small">${escapeHTML(hospital.address)}</p>
+                    </div>
+                </div>
+                <span class="status ${hospital.emergency ? "good" : "medium"}">
+                    ${hospital.emergency ? "EMERGENCY AVAILABLE" : "NO EMERGENCY"}
+                </span>
+            </div>
+
+            <div class="metrics">
+                <div class="metric"><strong>${hospital.doctors}</strong><span>Doctors</span></div>
+                <div class="metric"><strong>${hospital.beds}</strong><span>Beds</span></div>
+                <div class="metric"><strong>${hospital.icu}</strong><span>ICU beds</span></div>
+            </div>
+
+            <p class="small"><strong>OPD slots:</strong> ${hospital.opd}</p>
+            <p class="small"><strong>Phone:</strong> ${escapeHTML(hospital.phone)}</p>
+            <p class="small"><strong>Specialties:</strong> ${escapeHTML(hospital.specialties.join(", "))}</p>
+        </div>
+    `;
+}
+
+/* ==========================================
+   PATIENT HOSPITAL RECOMMENDATIONS
+========================================== */
+
+let userLocation = null;
+
+function distanceBetween(lat1, lng1, lat2, lng2) {
+    const earthRadius = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLng = (lng2 - lng1) * Math.PI / 180;
+
+    const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * Math.PI / 180) *
+        Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLng / 2) ** 2;
+
+    return earthRadius * 2 *
+        Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+/*
+  SmartCare weighted hospital recommendation.
+  Uses hospital data already returned by the existing Flask API.
+  Missing update timestamps are treated as stale and always ranked last.
+  Review score uses real rating fields only; hospitals without reviews
+  are labelled as not yet reviewed (no rating is invented).
+*/
+function getHospitalReviewRating(hospital) {
+    const value = hospital.average_rating ?? hospital.rating ?? hospital.review_rating;
+    const rating = Number(value);
+    return Number.isFinite(rating) && rating >= 0 && rating <= 5 ? rating : null;
+}
+
+function getHospitalUpdateAgeDays(hospital) {
+    const raw = hospital.updated_at || hospital.updatedAt || hospital.last_updated;
+    if (!raw) return Infinity;
+    const timestamp = Date.parse(raw);
+    if (!Number.isFinite(timestamp)) return Infinity;
+    return Math.max(0, (Date.now() - timestamp) / 86400000);
+}
+
+function getFreshnessScore(ageDays) {
+    if (ageDays <= 1) return 100;
+    if (ageDays <= 3) return 80;
+    if (ageDays <= 7) return 60;
+    if (ageDays <= 14) return 35;
+    if (ageDays <= 30) return 15;
+    return 0;
+}
+
+function getDistanceScore(distanceKm) {
+    if (!Number.isFinite(distanceKm)) return 50;
+    return Math.max(0, Math.min(100, 100 - (distanceKm / 30) * 100));
+}
+
+function getAvailabilityScore(hospital, mode) {
+    const beds = Math.max(0, Number(hospital.beds ?? hospital.available_beds ?? 0));
+    const icu = Math.max(0, Number(hospital.icu ?? hospital.icu_beds ?? 0));
+    const doctors = Math.max(0, Number(hospital.doctors ?? 0));
+    const opd = Math.max(0, Number(hospital.opd ?? 0));
+
+    if (mode === "emergency") {
+        if (!hospital.emergency) return 0;
+        return Math.min(100,
+            Math.min(40, beds * 4) +
+            Math.min(35, icu * 7) +
+            Math.min(25, doctors * 2)
+        );
+    }
+
+    return Math.min(100,
+        Math.min(35, doctors * 2.5) +
+        Math.min(30, opd * 3) +
+        Math.min(25, beds * 2) +
+        Math.min(10, icu * 2)
+    );
+}
+
+function recommendationScore(hospital, mode = "all", specialty = "") {
+    const distance = userLocation && Number.isFinite(Number(hospital.lat)) && Number.isFinite(Number(hospital.lng))
+        ? distanceBetween(userLocation.lat, userLocation.lng, Number(hospital.lat), Number(hospital.lng))
+        : null;
+
+    const distanceScore = getDistanceScore(distance);
+    const availabilityScore = getAvailabilityScore(hospital, mode);
+    const rating = getHospitalReviewRating(hospital);
+    const reviewScore = rating === null ? 0 : (rating / 5) * 100;
+    const ageDays = getHospitalUpdateAgeDays(hospital);
+    const freshnessScore = getFreshnessScore(ageDays);
+
+    let score =
+        distanceScore * 0.30 +
+        availabilityScore * 0.35 +
+        reviewScore * 0.20 +
+        freshnessScore * 0.15;
+
+    if (specialty && Array.isArray(hospital.specialties) &&
+        hospital.specialties.some(item => String(item).toLowerCase() === specialty.toLowerCase())) {
+        score = Math.min(100, score + 5);
+    }
+
+    return {
+        score: Math.round(score),
+        distanceScore: Math.round(distanceScore),
+        availabilityScore: Math.round(availabilityScore),
+        reviewScore: Math.round(reviewScore),
+        freshnessScore: Math.round(freshnessScore),
+        rating,
+        ageDays,
+        isStale: !Number.isFinite(ageDays) || ageDays > 30
+    };
+}
+
+function getRankedHospitals(mode = "all", specialty = "") {
+    let hospitals = getHospitals();
+
+    if (mode === "emergency") {
+        hospitals = hospitals.filter(hospital => hospital.emergency === true);
+    }
+
+    const ranked = hospitals.map(hospital => {
+        const distance = userLocation && Number.isFinite(Number(hospital.lat)) && Number.isFinite(Number(hospital.lng))
+            ? distanceBetween(userLocation.lat, userLocation.lng, Number(hospital.lat), Number(hospital.lng))
+            : null;
+        const ranking = recommendationScore(hospital, mode, specialty);
+
+        return { ...hospital, distance, ...ranking };
+    });
+
+    // Mandatory freshness rule: hospitals older than 30 days or with no
+    // valid update timestamp are always placed after recently updated ones.
+    return ranked.sort((a, b) => {
+        if (a.isStale !== b.isStale) return a.isStale ? 1 : -1;
+        return b.score - a.score;
+    });
+}
+
+function availabilityClass(value) {
+    if (value >= 10) return "good";
+    if (value >= 4) return "medium";
+    return "low";
+}
+
+function renderHospitals() {
+    const container = document.getElementById("hospitalList");
+    if (!container) return;
+
+    const search = (
+        document.getElementById("searchText").value || ""
+    ).toLowerCase();
+
+    const specialty = document.getElementById("specialtyFilter").value;
+    const careType = document.getElementById("careType").value;
+
+    let hospitals = getRankedHospitals(careType, specialty);
+
+    hospitals = hospitals.filter(hospital => {
+        const matchesSearch =
+            hospital.name.toLowerCase().includes(search) ||
+            hospital.address.toLowerCase().includes(search) ||
+            hospital.specialties.join(" ").toLowerCase().includes(search);
+
+        const matchesSpecialty =
+            !specialty || hospital.specialties.includes(specialty);
+
+        return matchesSearch && matchesSpecialty;
+    });
+
+    document.getElementById("resultCount").textContent =
+        hospitals.length + " hospitals found";
+
+    if (!hospitals.length) {
+        container.innerHTML =
+            '<div class="empty">No matching hospitals found.</div>';
+        return;
+    }
+
+    container.innerHTML = hospitals.map(hospital => {
+        const distanceText = hospital.distance === null
+            ? "Enable location for distance"
+            : hospital.distance.toFixed(1) + " km away";
+
+        return `
+        <article class="card hospital">
+            <div class="hospital-top">
+                <div class="hospital-title">
+                    <div class="hospital-icon">🏥</div>
+                    <div>
+                        <h3>${escapeHTML(hospital.name)}</h3>
+                        <p class="muted small">${escapeHTML(hospital.address)}</p>
+                    </div>
+                </div>
+                <span class="status ${availabilityClass(hospital.beds)}">
+                    ${hospital.beds > 0 ? "BEDS REPORTED" : "NO BEDS REPORTED"}
+                </span>
+            </div>
+
+            <div class="metrics">
+                <div class="metric"><strong>${hospital.doctors}</strong><span>Doctors</span></div>
+                <div class="metric"><strong>${hospital.beds}</strong><span>General beds</span></div>
+                <div class="metric"><strong>${hospital.icu}</strong><span>ICU beds</span></div>
+            </div>
+
+            <p class="small">
+                <strong>OPD slots:</strong> ${hospital.opd}
+                &nbsp; · &nbsp;
+                <strong>Distance:</strong> ${distanceText}
+            </p>
+
+            <p class="small">
+                <strong>Specialties:</strong>
+                ${escapeHTML(hospital.specialties.join(", "))}
+            </p>
+
+            <div class="actions">
+                <button class="primary small-btn"
+                    onclick="openBooking('${hospital.id}','')">
+                    Book OPD
+                </button>
+
+                <button class="light small-btn"
+                    onclick="openBooking('${hospital.id}','')">
+                    Request visit
+                </button>
+
+                <button class="outline small-btn"
+                    onclick="callHospital('${hospital.id}')">
+                    ☎ Call
+                </button>
+
+                <button class="outline small-btn"
+                    onclick="openDirections('${hospital.id}')">
+                    Directions
+                </button>
+            </div>
+
+            <p class="small muted">
+                Recommendation score: ${hospital.score}/100 · Rating: ${hospital.rating === null ? "No reviews yet" : hospital.rating.toFixed(1) + "/5"} (${Number(hospital.review_count || 0)} review${Number(hospital.review_count || 0) === 1 ? "" : "s"}) · ${hospital.isStale ? "Not recently updated" : "Recently updated"}
+            </p>
+            <div class="hospital-review-preview" style="margin-top:12px;padding:12px;background:#f4f8fa;border-radius:10px">
+              <strong class="small">Patient feedback</strong>
+              ${Array.isArray(hospital.latest_reviews) && hospital.latest_reviews.length ? hospital.latest_reviews.slice(0, 2).map(review => `
+                <div style="border-top:1px solid #e0e8ed;margin-top:8px;padding-top:8px">
+                  <div class="small"><strong>${escapeHTML(review.patient_name || "Patient")}</strong> · ${Number(review.rating)}/5</div>
+                  <p class="small" style="margin:4px 0 0">${review.comment ? escapeHTML(review.comment) : "Rating submitted without a written comment."}</p>
+                </div>
+              `).join("") : `<p class="small muted" style="margin:6px 0 0">No patient reviews yet.</p>`}
+            </div>
+        </article>
+        `;
+    }).join("");
+}
+
+/* ==========================================
+   EMERGENCY FINDER
+========================================== */
+
+function openEmergency() {
+    showPage("emergencyPage");
+}
+
+function renderEmergencyHospitals() {
+    const container = document.getElementById("emergencyHospitalList");
+    if (!container) return;
+
+    const hospitals = getRankedHospitals("emergency");
+
+    document.getElementById("emergencyCount").textContent =
+        hospitals.length + " emergency hospitals";
+
+    if (!hospitals.length) {
+        container.innerHTML =
+            '<div class="empty">No emergency hospitals are listed yet.</div>';
+        return;
+    }
+
+    container.innerHTML = hospitals.map(hospital => `
+        <article class="card hospital">
+            <div class="hospital-top">
+                <div class="hospital-title">
+                    <div class="hospital-icon">🚑</div>
+                    <div>
+                        <h3>${escapeHTML(hospital.name)}</h3>
+                        <p class="muted small">${escapeHTML(hospital.address)}</p>
+                    </div>
+                </div>
+                <span class="status good">EMERGENCY LISTED</span>
+            </div>
+
+            <div class="metrics">
+                <div class="metric"><strong>${hospital.doctors}</strong><span>Doctors</span></div>
+                <div class="metric"><strong>${hospital.beds}</strong><span>General beds</span></div>
+                <div class="metric"><strong>${hospital.icu}</strong><span>ICU beds</span></div>
+            </div>
+
+            <p class="small">
+                <strong>Distance:</strong>
+                ${hospital.distance === null
+                    ? "Enable location"
+                    : hospital.distance.toFixed(1) + " km"}
+            </p>
+
+            <div class="actions">
+                <button class="primary small-btn"
+                    onclick="openBooking('${hospital.id}','')">
+                    Request emergency visit
+                </button>
+
+                <button class="light small-btn"
+                    onclick="callHospital('${hospital.id}')">
+                    ☎ Call hospital
+                </button>
+
+                <button class="outline small-btn"
+                    onclick="openDirections('${hospital.id}')">
+                    Directions
+                </button>
+            </div>
+        </article>
+    `).join("");
+}
+
+/* ==========================================
+   LOCATION DETECTION
+========================================== */
+
+function getLocation() {
+    const patientStatus = document.getElementById("locationStatus");
+    const emergencyStatus = document.getElementById("emergencyLocationStatus");
+
+    const setLocationStatus = message => {
+        if (patientStatus) patientStatus.textContent = message;
+        if (emergencyStatus) emergencyStatus.textContent = message;
+    };
+
+    if (!window.isSecureContext) {
+        const message = "Location requires a secure page. Open SmartCare using VS Code Live Server (localhost), not a file:// page.";
+        setLocationStatus(message);
+        toast(message);
+        return;
+    }
+
+    if (!navigator.geolocation) {
+        const message = "Location is not supported by this browser.";
+        setLocationStatus(message);
+        toast(message);
+        return;
+    }
+
+    setLocationStatus("Detecting your location... Please allow location access in the browser.");
+    toast("Detecting your location...");
+
+    navigator.geolocation.getCurrentPosition(
+        position => {
+            userLocation = {
+                lat: position.coords.latitude,
+                lng: position.coords.longitude
+            };
+
+            setLocationStatus(
+                "✓ Location detected. Hospitals are now ranked by distance."
+            );
+
+            renderHospitals();
+            renderEmergencyHospitals();
+            updatePatientMap();
+            updateEmergencyMap();
+
+            if (patientMap) {
+                patientMap.setView([userLocation.lat, userLocation.lng], 12);
+            }
+            if (emergencyMap) {
+                emergencyMap.setView([userLocation.lat, userLocation.lng], 12);
+            }
+
+            toast("Your location was detected.");
+        },
+        error => {
+            let message = "Unable to detect location.";
+
+            if (error.code === 1) {
+                message = "Location permission denied. Click the lock icon beside the address bar, allow Location, and try again.";
+            } else if (error.code === 2) {
+                message = "Your location is unavailable. Check device location services and try again.";
+            } else if (error.code === 3) {
+                message = "Location request timed out. Try again.";
+            }
+
+            setLocationStatus(message);
+            toast(message);
+            console.error("Geolocation error:", error);
+        },
+        {
+            enableHighAccuracy: true,
+            timeout: 20000,
+            maximumAge: 30000
+        }
+    );
+}
+
+/* ==========================================
+   LEAFLET MAPS
+========================================== */
+
+let patientMap = null;
+let emergencyMap = null;
+let patientMarkers = [];
+let emergencyMarkers = [];
+
+function clearMarkers(markers) {
+    markers.forEach(marker => marker.remove());
+    markers.length = 0;
+}
+
+function initPatientMap() {
+    const element = document.getElementById("patientMap");
+
+    if (!element || !window.L) return;
+
+    if (!patientMap) {
+        patientMap = L.map("patientMap").setView(
+            userLocation ? [userLocation.lat, userLocation.lng] : [12.9716, 77.5946],
+            11
+        );
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(patientMap);
+    }
+
+    updatePatientMap();
+}
+
+function initEmergencyMap() {
+    const element = document.getElementById("emergencyMap");
+
+    if (!element || !window.L) return;
+
+    if (!emergencyMap) {
+        emergencyMap = L.map("emergencyMap").setView(
+            userLocation ? [userLocation.lat, userLocation.lng] : [12.9716, 77.5946],
+            11
+        );
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(emergencyMap);
+    }
+
+    updateEmergencyMap();
+}
+
+function updatePatientMap() {
+    if (!patientMap) return;
+
+    clearMarkers(patientMarkers);
+
+    if (userLocation) {
+        const userMarker = L.marker([
+            userLocation.lat,
+            userLocation.lng
+        ]).addTo(patientMap);
+
+        userMarker.bindPopup("Your current location");
+        patientMarkers.push(userMarker);
+    }
+
+    const hospitals = getRankedHospitals("all");
+
+    hospitals.forEach(hospital => {
+        if (!Number.isFinite(hospital.lat) ||
+            !Number.isFinite(hospital.lng)) return;
+
+        const marker = L.marker([
+            hospital.lat,
+            hospital.lng
+        ]).addTo(patientMap);
+
+        marker.bindPopup(`
+            <strong>${escapeHTML(hospital.name)}</strong><br>
+            ${escapeHTML(hospital.address)}<br>
+            Doctors: ${hospital.doctors}<br>
+            Beds: ${hospital.beds}<br>
+            <a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${hospital.lat},${hospital.lng}">
+                Get directions
+            </a>
+        `);
+
+        patientMarkers.push(marker);
+    });
+
+    if (userLocation) {
+        patientMap.setView([userLocation.lat, userLocation.lng], 12);
+    }
+
+    const result = document.getElementById("patientMapResults");
+
+    if (result) {
+        result.innerHTML = hospitals.map(hospital => `
+            <div class="mini-hospital">
+                <h3>${escapeHTML(hospital.name)}</h3>
+                <p class="small muted">${escapeHTML(hospital.address)}</p>
+                <span class="tag">${hospital.distance === null
+                    ? "Distance unavailable"
+                    : hospital.distance.toFixed(1) + " km"}</span>
+                <span class="tag">${hospital.score}/100 score</span>
+                <br>
+                <button class="light small-btn"
+                    onclick="openDirections('${hospital.id}')">
+                    Directions
+                </button>
+            </div>
+        `).join("");
+    }
+
+    setTimeout(() => patientMap.invalidateSize(), 150);
+}
+
+function updateEmergencyMap() {
+    if (!emergencyMap) return;
+
+    clearMarkers(emergencyMarkers);
+
+    if (userLocation) {
+        const marker = L.marker([
+            userLocation.lat,
+            userLocation.lng
+        ]).addTo(emergencyMap);
+
+        marker.bindPopup("Your current location");
+        emergencyMarkers.push(marker);
+    }
+
+    const hospitals = getRankedHospitals("emergency");
+
+    hospitals.forEach(hospital => {
+        if (!Number.isFinite(hospital.lat) ||
+            !Number.isFinite(hospital.lng)) return;
+
+        const marker = L.marker([
+            hospital.lat,
+            hospital.lng
+        ]).addTo(emergencyMap);
+
+        marker.bindPopup(`
+            <strong>${escapeHTML(hospital.name)}</strong><br>
+            Emergency service listed<br>
+            Beds reported: ${hospital.beds}<br>
+            <a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${hospital.lat},${hospital.lng}">
+                Get directions
+            </a>
+        `);
+
+        emergencyMarkers.push(marker);
+    });
+
+    if (userLocation) {
+        emergencyMap.setView([userLocation.lat, userLocation.lng], 12);
+    }
+
+    const result = document.getElementById("emergencyMapResults");
+
+    if (result) {
+        result.innerHTML = hospitals.map(hospital => `
+            <div class="mini-hospital">
+                <h3>${escapeHTML(hospital.name)}</h3>
+                <p class="small muted">${escapeHTML(hospital.address)}</p>
+                <span class="tag">
+                    ${hospital.distance === null
+                        ? "Distance unavailable"
+                        : hospital.distance.toFixed(1) + " km away"}
+                </span>
+                <br>
+                <button class="light small-btn"
+                    onclick="openDirections('${hospital.id}')">
+                    Directions
+                </button>
+            </div>
+        `).join("");
+    }
+
+    setTimeout(() => emergencyMap.invalidateSize(), 150);
+}
+
+/* ==========================================
+   CALL HOSPITAL / GOOGLE MAP DIRECTIONS
+========================================== */
+
+function callHospital(id) {
+    const hospital = getHospitals().find(item => item.id === id);
+
+    if (!hospital || !hospital.phone) {
+        toast("Hospital phone number is not available.");
+        return;
+    }
+
+    const phone = hospital.phone.replace(/[^\d+]/g, "");
+
+    if (!phone) {
+        toast("Invalid hospital phone number.");
+        return;
+    }
+
+    window.location.href = "tel:" + phone;
+}
+
+function openDirections(id) {
+    const hospital = getHospitals().find(item => item.id === id);
+
+    if (!hospital) return;
+
+    const destination = hospital.lat + "," + hospital.lng;
+
+    const origin = userLocation
+        ? "&origin=" + userLocation.lat + "," + userLocation.lng
+        : "";
+
+    window.open(
+        "https://www.google.com/maps/dir/?api=1&destination=" +
+        destination + origin,
+        "_blank"
+    );
+}
+
+/* ==========================================
+   DOCTOR DIRECTORY
+========================================== */
+
+async function getDoctors() {
+    try {
+        const result = await apiRequest("/api/doctors");
+        liveDoctors = (result.doctors || []).map(d => ({
+            ...d, hospitalId: d.hospital_id, hospitalName: (getHospitals().find(h => String(h.id) === String(d.hospital_id)) || {}).name || "Hospital"
+        }));
+    } catch (error) {
+        console.error("Doctor API error:", error);
+        liveDoctors = [];
+    }
+    return liveDoctors;
+}
+
+async function renderDoctors() {
+    const container = document.getElementById("doctorList");
+    if (!container) return;
+    container.innerHTML = '<div class="empty">Loading verified hospital doctors…</div>';
+    const search = (document.getElementById("doctorSearch")?.value || "").toLowerCase();
+    const hospitalSelect = document.getElementById("doctorHospitalFilter");
+    const currentValue = hospitalSelect?.value || "";
+    if (hospitalSelect) {
+        hospitalSelect.innerHTML = '<option value="">All hospitals</option>' + getHospitals().map(h => `<option value="${h.id}">${escapeHTML(h.name)}</option>`).join("");
+        hospitalSelect.value = currentValue;
+    }
+    const doctors = (await getDoctors()).filter(d => {
+        const match = `${d.name} ${d.specialty} ${d.hospitalName}`.toLowerCase().includes(search);
+        return match && (!currentValue || String(d.hospitalId) === currentValue);
+    });
+    if (!doctors.length) {
+        container.innerHTML = '<div class="empty">No doctors have been added by hospital staff yet. Please check again later.</div>';
+        return;
+    }
+    container.innerHTML = doctors.map(d => `
+      <article class="doctor-card"><div class="hospital-icon">👨‍⚕️</div>
+      <h3>${escapeHTML(d.name)}</h3><span class="tag">${escapeHTML(d.specialty)}</span>
+      <p class="small muted">${escapeHTML(d.qualification || "")}</p>
+      <p class="small muted">${escapeHTML(d.experience ?? 0)} years experience</p>
+      <p class="small">${escapeHTML(d.hospitalName)}</p>
+      <p class="small muted">${escapeHTML(d.timings || "Timings not provided")}</p>
+      <button class="primary small-btn" ${d.available === false ? "disabled" : ""} onclick="openBooking('${String(d.hospitalId).replace(/'/g,"\\'")}','${String(d.id).replace(/'/g,"\\'")}')">${d.available === false ? "Currently unavailable" : "Book appointment"}</button></article>
+    `).join("");
+}
+
+/* ==========================================
+   PATIENT APPOINTMENT BOOKING
+========================================== */
+
+async function openBooking(hospitalId, doctorId) {
+    // Normalize IDs because Firestore IDs may arrive as strings while cached
+    // records can contain numbers. This was causing valid hospitals to fail lookup.
+    const hospital = getHospitals().find(item => String(item.id) === String(hospitalId));
+
+    if (!hospital) {
+        toast("Hospital not found. Please refresh the hospital list and try again.");
+        return;
+    }
+
+    const user = currentUser();
+    const form = document.getElementById("appointmentForm");
+    form.reset();
+    document.getElementById("bookingHospitalId").value = String(hospital.id);
+    document.getElementById("bookingDoctorId").value = "";
+    document.getElementById("bookingHospitalName").textContent = "Hospital: " + hospital.name;
+
+    if (user && user.role === "patient") {
+        document.getElementById("bookingName").value = user.name || "";
+        document.getElementById("bookingPhone").value = user.phone || "";
+    }
+
+    const doctorSelect = document.getElementById("bookingDoctorSelect");
+    doctorSelect.innerHTML = '<option value="">Loading available doctors...</option>';
+    doctorSelect.disabled = true;
+    document.getElementById("appointmentModal").classList.remove("hidden");
+
+    try {
+        const result = await apiRequest(`/api/doctors?hospital_id=${encodeURIComponent(String(hospital.id))}`);
+        const doctors = (result.doctors || []).filter(d =>
+            String(d.hospital_id) === String(hospital.id) && d.available !== false
+        );
+        liveDoctors = [
+            ...liveDoctors.filter(d => String(d.hospitalId ?? d.hospital_id) !== String(hospital.id)),
+            ...doctors.map(d => ({...d, hospitalId: String(d.hospital_id), hospitalName: hospital.name}))
+        ];
+
+        if (!doctors.length) {
+            doctorSelect.innerHTML = '<option value="">No available doctors at this hospital</option>';
+            toast("No available doctors have been added by this hospital yet. Please choose another hospital or contact the hospital.");
+        } else {
+            doctorSelect.innerHTML = '<option value="">Select a doctor</option>' + doctors.map(d =>
+                `<option value="${escapeHTML(d.id)}">${escapeHTML(d.name)} — ${escapeHTML(d.specialty || "General")}${d.timings ? " · " + escapeHTML(d.timings) : ""}</option>`
+            ).join("");
+            if (doctorId && doctors.some(d => String(d.id) === String(doctorId))) {
+                doctorSelect.value = String(doctorId);
+            }
+        }
+    } catch (error) {
+        console.error("Unable to load hospital doctors:", error);
+        doctorSelect.innerHTML = '<option value="">Could not load doctors</option>';
+        toast(error.message || "Unable to load doctors for this hospital.");
+    } finally {
+        doctorSelect.disabled = false;
+    }
+
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+    document.getElementById("bookingDate").min = localToday;
+    document.getElementById("bookingDate").value = localToday;
+}
+
+// Keep the hidden doctor ID synchronized with the doctor selected in the form.
+document.addEventListener("change", function(event) {
+    if (event.target && event.target.id === "bookingDoctorSelect") {
+        document.getElementById("bookingDoctorId").value = event.target.value;
+    }
+});
+
+async function bookAppointment(event) {
+    event.preventDefault();
+
+    const hospitalId =
+        document.getElementById("bookingHospitalId").value;
+
+    const hospital = getHospitals().find(item => String(item.id) === String(hospitalId));
+
+    if (!hospital) {
+        toast("Hospital not found.");
+        return;
+    }
+
+    const name = document.getElementById("bookingName").value.trim();
+    const phone = document.getElementById("bookingPhone").value.trim();
+    const date = document.getElementById("bookingDate").value;
+    const type = document.getElementById("bookingType").value;
+    const doctorId = document.getElementById("bookingDoctorSelect").value;
+    const selectedDoctor = liveDoctors.find(d => String(d.id) === String(doctorId));
+    const specialty = selectedDoctor ? (selectedDoctor.specialty || "") : "";
+    if (!doctorId) {
+        toast("Please select an available doctor before submitting.");
+        return;
+    }
+
+    if (!name || !phone || !date) {
+        toast("Please complete all required fields.");
+        return;
+    }
+
+    const user = currentUser();
+
+    try {
+        if (!user || user.role !== "patient" || !smartcareAuth.currentUser) throw new Error("Please sign in with your patient account to book an appointment.");
+        const timeInput = document.getElementById("bookingTime");
+        const time = timeInput ? timeInput.value : "09:00";
+        await apiRequest("/api/appointments", { method: "POST", body: JSON.stringify({
+            hospital_id: hospital.id,
+            doctor_id: doctorId,
+            appointment_date: date,
+            appointment_time: time,
+            reason: `${type} - ${specialty}; Contact: ${phone}`
+        }) });
+        closeModal("appointmentModal");
+        toast("Appointment request submitted successfully.");
+        renderPatientAppointments();
+    } catch (error) { toast(error.message || "Could not submit appointment."); }
+}
+
+async function loadPatientReviewPanel() {
+    const select=document.getElementById('reviewHospitalSelect');
+    if(!select)return;
+    select.innerHTML=getHospitals().map(h=>`<option value="${escapeHTML(h.id)}">${escapeHTML(h.name)}</option>`).join('');
+    await loadHospitalReviews();
+}
+async function loadHospitalReviews() {
+    const id=document.getElementById('reviewHospitalSelect')?.value;
+    const box=document.getElementById('patientReviewList'); if(!id||!box)return;
+    try { const data=await apiRequest(`/api/reviews?hospital_id=${encodeURIComponent(id)}`); const reviews=(data.reviews||[]).sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||''))); box.innerHTML=reviews.length?`<h4>Patient feedback (${reviews.length})</h4>${reviews.map(r=>`<div class="notice"><strong>${escapeHTML(r.patient_name||'Patient')} · ${Number(r.rating)}/5</strong><p>${escapeHTML(r.comment||'Rating submitted without a written comment.')}</p></div>`).join('')}`:'<p class="muted small">No reviews yet. Be the first to share feedback.</p>'; }
+    catch(e){box.innerHTML=`<p class="muted small">${escapeHTML(e.message)}</p>`;}
+}
+async function submitHospitalReview(event) {
+    event.preventDefault();
+    if(!currentUser()||currentUser().role!=='patient'){toast('Sign in as a patient to submit a review.');return;}
+    try {
+        await apiRequest('/api/reviews',{method:'POST',body:JSON.stringify({hospital_id:document.getElementById('reviewHospitalSelect').value,rating:Number(document.getElementById('reviewRating').value),comment:document.getElementById('reviewComment').value.trim()})});
+        document.getElementById('reviewComment').value='';
+        await loadHospitalReviews();
+        // Re-fetch Firestore-derived review averages/counts so the hospital card
+        // and client-side recommendation score change immediately after review submission.
+        const refreshedHospitals = await refreshHospitals();
+        if (refreshedHospitals && refreshedHospitals.length) renderHospitals();
+        toast('Review submitted. Hospital rating and recommendation score have been refreshed.');
+    }
+    catch(e){toast(e.message||'Could not submit review.');}
+}
+
+/* ==========================================
+   PATIENT APPOINTMENT HISTORY
+========================================== */
+
+async function renderPatientAppointments() {
+    const container = document.getElementById("patientAppointments");
+    if (!container) return;
+    const user = currentUser();
+    if (!user || user.role !== "patient") { container.innerHTML = '<div class="empty">Log in as a patient to view your appointment history.</div>'; return; }
+    container.innerHTML = '<div class="empty">Loading appointments…</div>';
+    try {
+        const result = await apiRequest("/api/appointments");
+        const items = result.appointments || [];
+        if (!items.length) { container.innerHTML = '<div class="empty">You have not booked any appointments yet.</div>'; return; }
+        container.innerHTML = `<div class="table-wrap"><table><thead><tr><th>HOSPITAL</th><th>DOCTOR</th><th>DATE</th><th>TIME</th><th>STATUS</th></tr></thead><tbody>${items.map(a => `<tr><td>${escapeHTML(a.hospital_name || "")}</td><td>${escapeHTML(a.doctor_name || "")}</td><td>${escapeHTML(a.appointment_date || "")}</td><td>${escapeHTML(a.appointment_time || "")}</td><td><span class="tag">${escapeHTML(a.status || "pending")}</span></td></tr>`).join("")}</tbody></table></div>`;
+    } catch (error) { container.innerHTML = `<div class="empty">${escapeHTML(error.message)}</div>`; }
+}
+
+async function renderStaffReviews() {
+    if (!requireStaff()) return;
+    const box = document.getElementById("staffReviewList");
+    if (!box) return;
+    box.innerHTML = '<div class="empty">Loading patient reviews…</div>';
+    try {
+        const hospital = getAssignedHospital();
+        if (!hospital) throw new Error("Assigned hospital is unavailable.");
+        const data = await apiRequest(`/api/reviews?hospital_id=${encodeURIComponent(hospital.id)}`);
+        const reviews = data.reviews || [];
+        if (!reviews.length) { box.innerHTML = '<div class="empty">No patient reviews received for your hospital yet.</div>'; return; }
+        const average = reviews.reduce((sum, item) => sum + Number(item.rating || 0), 0) / reviews.length;
+        box.innerHTML = `<div class="notice"><strong>Average rating: ${average.toFixed(1)}/5</strong> · ${reviews.length} review(s)</div><div class="stack">${reviews.map(r => `<article class="notice"><strong>${escapeHTML(r.patient_name || "Patient")} · ${Number(r.rating)}/5</strong><p>${escapeHTML(r.comment || "No written comment.")}</p><small class="muted">${escapeHTML((r.created_at || "").slice(0,10))}</small></article>`).join("")}</div>`;
+    } catch (error) { box.innerHTML = `<div class="empty">${escapeHTML(error.message || "Could not load reviews.")}</div>`; }
+}
+
+async function renderAdminReviews() {
+    if (!requireAdmin()) return;
+    const box=document.getElementById('adminReviewList'); if(!box)return;
+    box.innerHTML='<div class="empty">Loading patient reviews…</div>';
+    try {
+        const data=await apiRequest('/api/reviews'); const reviews=data.reviews||[];
+        if(!reviews.length){box.innerHTML='<div class="empty">No patient reviews have been submitted yet.</div>';return;}
+        box.innerHTML=`<div class="table-wrap"><table><thead><tr><th>HOSPITAL ID</th><th>PATIENT</th><th>RATING</th><th>COMMENT</th><th>DATE</th></tr></thead><tbody>${reviews.map(r=>`<tr><td>${escapeHTML(r.hospital_id||'')}</td><td>${escapeHTML(r.patient_name||'Patient')}</td><td>${Number(r.rating)}/5</td><td>${escapeHTML(r.comment||'')}</td><td>${escapeHTML((r.created_at||'').slice(0,10))}</td></tr>`).join('')}</tbody></table></div>`;
+    } catch(e){box.innerHTML=`<div class="empty">${escapeHTML(e.message)}</div>`;}
+}
+
+/* ==========================================
+   ADMIN APPOINTMENT MANAGEMENT
+========================================== */
+
+async function renderAdminAppointments() {
+    if (!requireAdmin()) return;
+    const container = document.getElementById("adminAppointmentList");
+    container.innerHTML = '<div class="empty">Loading appointment requests…</div>';
+    try {
+        const result = await apiRequest("/api/appointments");
+        const appointments = result.appointments || [];
+        if (!appointments.length) { container.innerHTML = '<div class="empty">No appointment requests received yet.</div>'; return; }
+        container.innerHTML = `<div class="notice">Appointment confirmation and status updates are handled by hospital staff. This page is view-only for administrators.</div><div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>HOSPITAL</th><th>DOCTOR</th><th>DATE</th><th>TIME</th><th>STATUS</th></tr></thead><tbody>${appointments.map(a => `<tr><td>${escapeHTML(a.patient_name || "")}</td><td>${escapeHTML(a.hospital_name || "")}</td><td>${escapeHTML(a.doctor_name || "")}</td><td>${escapeHTML(a.appointment_date || "")}</td><td>${escapeHTML(a.appointment_time || "")}</td><td><span class="tag">${escapeHTML(a.status || "pending")}</span></td></tr>`).join("")}</tbody></table></div>`;
+    } catch (error) { container.innerHTML = `<div class="empty">${escapeHTML(error.message)}</div>`; }
+}
+
+async function renderStaffAppointments() {
+    if (!requireStaff()) return;
+    const container = document.getElementById("staffAppointmentList");
+    if (!container) return;
+    container.innerHTML = '<div class="empty">Loading appointment requests…</div>';
+    try {
+        const result = await apiRequest("/api/appointments");
+        const appointments = result.appointments || [];
+        if (!appointments.length) {
+            container.innerHTML = '<div class="empty">No appointment requests for your hospital yet.</div>';
+            return;
+        }
+        container.innerHTML = `<div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>DOCTOR</th><th>DATE</th><th>TIME</th><th>REASON</th><th>STATUS</th><th>UPDATE STATUS</th></tr></thead><tbody>${appointments.map(a => `<tr><td>${escapeHTML(a.patient_name || "Patient")}</td><td>${escapeHTML(a.doctor_name || "")}</td><td>${escapeHTML(a.appointment_date || "")}</td><td>${escapeHTML(a.appointment_time || "")}</td><td>${escapeHTML(a.reason || "-")}</td><td><span class="tag">${escapeHTML(a.status || "pending")}</span></td><td><select ${a.status === "completed" || a.status === "cancelled" ? "disabled" : ""} onchange="updateStaffAppointmentStatus('${a.id}',this.value)"><option value="pending" ${a.status === "pending" ? "selected" : ""}>Pending</option><option value="confirmed" ${a.status === "confirmed" ? "selected" : ""}>Confirmed</option><option value="completed" ${a.status === "completed" ? "selected" : ""}>Completed</option><option value="cancelled" ${a.status === "cancelled" ? "selected" : ""}>Cancelled</option></select></td></tr>`).join("")}</tbody></table></div>`;
+    } catch (error) {
+        container.innerHTML = `<div class="empty">${escapeHTML(error.message || "Could not load appointments.")}</div>`;
+    }
+}
+
+async function updateStaffAppointmentStatus(id, status) {
+    if (!requireStaff()) return;
+    const allowed = ["confirmed", "completed", "cancelled"];
+    if (!allowed.includes(String(status).toLowerCase())) return;
+    try {
+        await apiRequest(`/api/appointments/${encodeURIComponent(id)}`, {
+            method: "PATCH", body: JSON.stringify({status: String(status).toLowerCase()})
+        });
+        await renderStaffAppointments();
+        toast("Appointment status updated successfully.");
+    } catch (error) {
+        toast(error.message || "Could not update appointment.");
+        await renderStaffAppointments();
+    }
+}
+
+/* ==========================================
+   APPLICATION STARTUP
+========================================== */
+
+async function startSmartCare() {
+
+    // Load hospital data from Flask backend
+    const apiHospitals = await loadHospitalsFromBackend();
+
+    if (apiHospitals.length > 0) {
+        const formattedHospitals = apiHospitals.map(hospital => ({
+            ...hospital,
+            id: String(hospital.id),
+            beds: hospital.available_beds ?? hospital.beds ?? 0,
+            icu: hospital.icu_beds ?? hospital.icu ?? 0
+        }));
+
+        writeData(DB.hospitals, formattedHospitals);
+    }
+
+    initializeData();
+    const reviewSelect = document.getElementById("reviewHospitalSelect");
+    if (reviewSelect) reviewSelect.addEventListener("change", loadHospitalReviews);
+    loadPatientReviewPanel();
+
+    const user = currentUser();
+
+    if (!user) {
+        showLogin();
+        return;
+    }
+
+    // Re-check the account against stored user records.
+    const storedUser = getUsers().find(item =>
+        item.id === user.id &&
+        item.role === user.role
+    );
+
+    if (!storedUser) {
+        localStorage.removeItem(DB.session);
+        showLogin();
+        return;
+    }
+
+    // Refresh the session with the account's current assigned hospital.
+    saveSession({
+        id: storedUser.id,
+        name: storedUser.name,
+        email: storedUser.email,
+        role: storedUser.role,
+        hospitalId: storedUser.hospitalId,
+        isMainAdmin: storedUser.isMainAdmin
+    });
+
+    if (storedUser.role === "patient") {
+        showPage("patientPage");
+    } else if (storedUser.role === "staff") {
+        showPage("staffPage");
+    } else if (storedUser.role === "admin") {
+        showPage("adminPage");
+    } else {
+        showLogin();
+    }
+}
+// CONNECT SMARTCARE FRONTEND WITH FLASK BACKEND
+
+async function testBackendConnection() {
+    try {
+        const response = await fetch(API_BASE + "/api/hospitals");
+
+        if (!response.ok) {
+            throw new Error("Backend connection failed");
+        }
+
+        const data = await response.json();
+
+        console.log("SmartCare Backend Connected!");
+        console.log("Hospital Data:", data);
+
+        toast(
+            "Backend connected! " +
+            data.count +
+            " demo hospitals received."
+        );
+
+    } catch (error) {
+        console.error("Backend Error:", error);
+
+        toast("Backend connection failed. Check Flask server.");
+    }
+}
+startSmartCare();
+// Automatically refresh hospital data every 10 seconds
+setInterval(async () => {
+    try {
+        const hospitals = await refreshHospitals();
+
+        const user = currentUser();
+
+        if (!user) return;
+
+        if (user.role === "patient") {
+            renderHospitals();
+        }
+
+        if (user.role === "admin") {
+            renderAdminDashboard();
+        }
+
+     
+
+    } catch (error) {
+        console.error("Automatic refresh error:", error);
+    }
+}, 10000);
+
+</script>
+</body>
+</html>
