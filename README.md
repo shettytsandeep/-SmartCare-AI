@@ -22,4 +22,4 @@
 ## Current implementation
 Firebase Authentication and Firestore; hospital directory; doctor management; patient appointment requests; staff appointment status updates; patient reviews; review aggregates and latest feedback on hospital cards; hospital recommendations with distance, availability, reviews, quality model output when compatible fields exist, and update freshness.
 
-This package has passed static Python compilation and JavaScript syntax checks. Live Firebase workflows still need to be tested in the user's environment.
+
