@@ -448,6 +448,38 @@ footer {
 .hospital-review-preview p{margin:6px 0 0;line-height:1.5}
 @media(max-width:800px){.map-shell{grid-template-columns:1fr}.map-frame{height:330px}.doctor-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.doctor-grid{grid-template-columns:1fr}}
+
+/* FIX: keep the sticky SmartCare header/navigation above Leaflet maps */
+header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10000 !important;
+    isolation: isolate;
+}
+
+/* Keep map stacking contexts below the sticky header */
+.map-shell,
+.map-frame,
+.map-frame #patientMap,
+.map-frame #emergencyMap {
+    position: relative;
+    z-index: 0 !important;
+}
+
+.leaflet-container {
+    position: relative;
+    z-index: 0 !important;
+}
+
+.leaflet-pane {
+    z-index: 1 !important;
+}
+
+.leaflet-top,
+.leaflet-bottom,
+.leaflet-control {
+    z-index: 2 !important;
+}
 </style>
 </head>
 
@@ -3034,4 +3066,4 @@ setInterval(async () => {
 
 </script>
 </body>
-</html>
+</html>s
