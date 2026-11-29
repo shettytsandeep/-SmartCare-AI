@@ -353,6 +353,69 @@ footer {
     .panel, .card, .login-card { padding: 19px; }
     .hospital-top { flex-direction: column; }
 }
+
+/* Patient dashboard quick navigation - layout only */
+.patient-quick-nav {
+    background: rgba(255,255,255,.97);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 5px 18px rgba(25,55,75,.06);
+    position: relative;
+    z-index: 4;
+}
+.quick-nav-inner {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 8px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+.quick-nav-item {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    color: #526b78;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.quick-nav-item:hover,
+.quick-nav-item.active {
+    background: #e7f4f5;
+    border-color: #cce8e9;
+    color: var(--primary);
+}
+.quick-nav-icon { font-size: 16px; line-height: 1; }
+.quick-nav-emergency {
+    color: #bd343d;
+    background: #fff0f0;
+}
+.quick-nav-emergency:hover { color: #a9232d; background: #ffe4e4; }
+#patientPage .hero,
+#patientPage .section,
+.quick-nav-anchor {
+    scroll-margin-top: 145px;
+}
+.quick-nav-anchor { scroll-margin-top: 145px; }
+@media(max-width: 650px) {
+    .quick-nav-inner {
+        justify-content: flex-start;
+        padding: 7px 12px;
+        gap: 4px;
+    }
+    .quick-nav-item { padding: 8px 10px; font-size: 11px; }
+    .quick-nav-icon { font-size: 15px; }
+}
+
 </style>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -400,7 +463,35 @@ footer {
             <button id="logoutNav" class="outline small-btn hidden" onclick="logout()">Log out</button>
         </div>
     </div>
+<nav id="patientQuickNav" class="patient-quick-nav hidden" aria-label="Patient dashboard navigation">
+    <div class="quick-nav-inner">
+        <button type="button" class="quick-nav-item active" data-target="patientHome" onclick="scrollPatientTo('patientHome', this)">
+            <span class="quick-nav-icon">⌂</span><span>Home</span>
+        </button>
+        <button type="button" class="quick-nav-item" data-target="patientHospitals" onclick="scrollPatientTo('patientHospitals', this)">
+            <span class="quick-nav-icon">🏥</span><span>Hospitals</span>
+        </button>
+        <button type="button" class="quick-nav-item" data-target="patientMapSection" onclick="scrollPatientTo('patientMapSection', this)">
+            <span class="quick-nav-icon">📍</span><span>Live Map</span>
+        </button>
+        <button type="button" class="quick-nav-item" data-target="patientDoctorsSection" onclick="scrollPatientTo('patientDoctorsSection', this)">
+            <span class="quick-nav-icon">👨‍⚕️</span><span>Find Doctors</span>
+        </button>
+        <button type="button" class="quick-nav-item" data-target="patientAppointmentsSection" onclick="scrollPatientTo('patientAppointmentsSection', this)">
+            <span class="quick-nav-icon">📅</span><span>Appointments</span>
+        </button>
+        <button type="button" class="quick-nav-item" data-target="patientReviewsSection" onclick="scrollPatientTo('patientReviewsSection', this)">
+            <span class="quick-nav-icon">⭐</span><span>Reviews</span>
+        </button>
+        <button type="button" class="quick-nav-item quick-nav-emergency" onclick="openEmergency()">
+            <span class="quick-nav-icon">🚨</span><span>Emergency</span>
+        </button>
+    </div>
+</nav>
 </header>
+
+
+
 
 <!-- SMARTCARE PATIENT / ADMIN LOGIN -->
 <main id="loginPage" class="login-wrap">
@@ -445,7 +536,7 @@ footer {
 <!-- PATIENT DASHBOARD -->
 <main id="patientPage" class="hidden">
 
-    <section class="hero">
+    <section id="patientHome" class="hero">
         <div class="container hero-grid">
             <div class="panel">
                 <div class="eyebrow">YOUR HEALTH, YOUR CHOICE</div>
@@ -496,7 +587,7 @@ footer {
         </div>
     </section>
 
-    <section class="section">
+    <section id="patientHospitals" class="section">
         <div class="container">
             <div class="section-head">
                 <div>
@@ -510,7 +601,7 @@ footer {
         </div>
     </section>
 
-    <section class="section">
+    <section id="patientMapSection" class="section">
       <div class="container">
         <div class="section-head">
             <div>
@@ -527,7 +618,7 @@ footer {
       </div>
     </section>
 
-    <section class="section">
+    <section id="patientDoctorsSection" class="section">
       <div class="container">
         <div class="section-head">
             <div>
@@ -552,10 +643,10 @@ footer {
 
         <div id="doctorList" class="doctor-grid"></div>
         <div class="card admin-extra">
-            <h3>My appointment requests</h3>
+            <h3 id="patientAppointmentsSection" class="quick-nav-anchor">My appointment requests</h3>
             <div id="patientAppointments"></div>
             <div class="card" style="margin-top:18px">
-                <h3>Rate a hospital</h3>
+                <h3 id="patientReviewsSection" class="quick-nav-anchor">Rate a hospital</h3>
                 <form id="patientReviewForm" onsubmit="submitHospitalReview(event)">
                     <div class="form-grid">
                         <div class="field"><label>HOSPITAL</label><select id="reviewHospitalSelect" required></select></div>
@@ -1247,6 +1338,7 @@ function showPage(id) {
 
     document.getElementById("loginNav").classList.toggle("hidden", !!user);
     document.getElementById("logoutNav").classList.toggle("hidden", !user);
+    document.getElementById("patientQuickNav").classList.toggle("hidden", id !== "patientPage");
 
     if (id === "patientPage") {
         renderHospitals();
@@ -1267,6 +1359,16 @@ function showPage(id) {
     if (id === "staffPage") {
         loadStaffDashboard();
     }
+}
+
+
+function scrollPatientTo(targetId, button) {
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.querySelectorAll(".quick-nav-item[data-target]").forEach(item => {
+        item.classList.toggle("active", item === button);
+    });
 }
 
 function showLogin() {
